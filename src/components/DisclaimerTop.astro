@@ -1,0 +1,25 @@
+---
+interface Props { kind?: 'bot' | 'reszveny' }
+const { kind = 'bot' } = Astro.props;
+---
+<details class="dtop">
+  <summary>
+    <strong>⚠ Nem befektetési ajánlás.</strong>
+    {kind === 'bot' ? ' Kísérleti robotok, oktatási céllal. A veszteség is része.' : ' Automatikus szűrés, oktatási céllal.'}
+    <span class="more">Részletek</span>
+  </summary>
+  <p>
+    {kind === 'bot'
+      ? 'A Pénzlab saját kísérleti kereskedő robotjainak naplója. Nem jelzés arra, hogy bármit vegyél vagy eladj. A múltbeli eredmény nem garancia a jövőre, a tőkeáttétes kereskedésben a teljes tőke elveszhet.'
+      : 'A lista a Pénzlab saját, pénzügyi adatokon alapuló szűrési rendszerének eredménye. Nem vételi vagy eladási javaslat. Mielőtt bármibe befektetsz, járj utána magad, és vedd figyelembe a saját helyzetedet.'}
+  </p>
+</details>
+<style>
+  .dtop { border: 1px solid rgba(224,122,95,.45); background: rgba(224,122,95,.07); border-radius: 10px; padding: 10px 14px; font-size: .9rem; color: var(--muted); margin: 4px 0 0; max-width: 720px; }
+  .dtop summary { cursor: pointer; list-style: none; }
+  .dtop summary::-webkit-details-marker { display: none; }
+  .dtop strong { color: var(--brick); }
+  .dtop .more { color: var(--text); text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; white-space: nowrap; }
+  .dtop[open] .more { display: none; }
+  .dtop p { margin: 8px 0 0; }
+</style>

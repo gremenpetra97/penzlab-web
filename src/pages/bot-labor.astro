@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import BotSummary from '../components/BotSummary.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import DisclaimerTop from '../components/DisclaimerTop.astro';
 import Updated from '../components/Updated.astro';
 import bot from '../data/live/bot.json';
 import { toNum, signClass } from '../lib/format';
@@ -16,6 +17,7 @@ const isNum = (rows: Record<string, string>[], c: string) => rows.some((r) => to
       <h1>A robotjaink számlája, <span class="neon-b">szépítés nélkül</span></h1>
       <p>Saját fejlesztésű kereskedő robotok futnak nálunk. Itt automatikusan megjelenik az egyenlegük és a legutóbbi lezárt pozícióik, a nyerők és a vesztesek is.</p>
       <Updated iso={bot.updated} sample={bot.sample} />
+      <DisclaimerTop kind="bot" />
     </header>
 
     {bots.map((b) => {

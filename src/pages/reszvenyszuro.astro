@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import DisclaimerTop from '../components/DisclaimerTop.astro';
 import Updated from '../components/Updated.astro';
 import data from '../data/live/reszveny.json';
 import { toNum } from '../lib/format';
@@ -16,6 +17,7 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
       <h1>Mely cégek mennek át <span class="neon-g">a szűrőnkön?</span></h1>
       <p>Egy saját program minden héten végignézi a cégek pénzügyi adatait, és egy szempontrendszer alapján szűr. Itt az aktuális lista. A heti új belépőkhöz és a legerősebbnek ítélt cégekhez rövid MI-elemzés is tartozik, vételi ajánlás nélkül.</p>
       <Updated iso={data.updated} sample={data.sample} />
+      <DisclaimerTop kind="reszveny" />
     </header>
 
     {top.length > 0 && (
