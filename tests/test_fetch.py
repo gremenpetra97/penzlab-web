@@ -28,7 +28,7 @@ BOT2 = ["id", "tipus", "nyitas_ido", "zaras_ido", "irany", "jel", "belepo", "kil
 
 
 def row(tipus, zar, irany, pnl, bal):
-    return ["x", tipus, "2026-11-01", zar, irany, "jel", "1", "2", "1.0", pnl, "TP", "1", "1", "1", bal, ""]
+    return ["x", tipus, "2026-11-01", zar, irany, "jel", "3700.5", "3650.2", "1.0", pnl, "TP", "1", "1", "1", bal, ""]
 
 
 def test_bot_live_only_sorted_balance():
