@@ -113,9 +113,26 @@ def table(grid):
     return [h for h in header if h], out
 
 
+def guess_instrument(rec, spec):
+    """Instrumentum a 'jel' szövegéből, ha a táblázatban nincs külön oszlop."""
+    for col, pattern, out in spec["rules"]:
+        m = re.search(pattern, rec.get(col, ""), re.I)
+        if m:
+            return out.replace("{1}", m.group(1).strip() if m.groups() else "")
+    return spec.get("default", "")
+
+
 def build_bot(sh, sid, c):
     header, rows = table(sh.grid(sid, c["tab"]))
     recs = [r for r, _ in rows if matches(r, c.get("only_rows"))]
+    spec = c.get("instrument_from")
+    if spec:
+        col = spec["column"]
+        for r in recs:
+            if not r.get(col):
+                r[col] = guess_instrument(r, spec)
+        if col not in header:
+            header = header + [col]
     if c.get("sort_by"):
         recs.sort(key=lambda r: r.get(c["sort_by"], ""))  # ISO dátum: szövegként is jól rendez
     bal_col, pnl_col = c.get("balance_column"), c.get("pnl_column")

@@ -46,7 +46,8 @@ def test_bot_live_only_sorted_balance():
     assert b["positions"][0]["Irány"] == "Long" and b["positions"][1]["Irány"] == "Short"
     assert all("árnyék" not in str(p) for p in b["positions"])
     assert b["pnlColumn"] == "Eredmény ($)"
-    assert "Instrumentum" not in b["columns"]  # nincs 'piac' oszlop -> nem jelenik meg
+    assert b["columns"][1] == "Instrumentum"
+    assert b["positions"][0]["Instrumentum"] == "Arany"
 
 
 def test_bot_without_live_rows_keeps_start():
@@ -85,3 +86,10 @@ def test_to_num():
     assert f.to_num("-178.5 (kistoppolt)") == -178.5
     assert f.to_num("1.234,5") == 1234.5
     assert f.to_num("árnyék") is None
+
+
+def test_guess_instrument():
+    spec = f.CFG["bots"][1]["instrument_from"]
+    assert f.guess_instrument({"jel": "Index – Nasdaq"}, spec) == "Nasdaq"
+    assert f.guess_instrument({"jel": "DAX – kitörő engulfing"}, spec) == "DAX 40"
+    assert f.guess_instrument({"jel": "törés 15min"}, spec) == "Arany"

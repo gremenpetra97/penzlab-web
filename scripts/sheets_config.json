@@ -100,7 +100,35 @@
         }
       },
       "balance_column": "egyenleg_utana",
-      "pnl_column": "eredmeny_usd"
+      "pnl_column": "eredmeny_usd",
+      "instrument_from": {
+        "_megjegyzes": "Ha nincs 'piac' oszlop: a 'jel' (és az 'id') szövegéből találja ki. Az első illeszkedő szabály nyer.",
+        "column": "piac",
+        "label": "Instrumentum",
+        "rules": [
+          [
+            "jel",
+            "^Index\\s*[–-]\\s*(.+)$",
+            "{1}"
+          ],
+          [
+            "jel",
+            "^DAX",
+            "DAX 40"
+          ],
+          [
+            "jel",
+            "^EUR|EUR/?USD",
+            "EUR/USD"
+          ],
+          [
+            "jel",
+            "^Fibo|fibo",
+            "Arany"
+          ]
+        ],
+        "default": "Arany"
+      }
     }
   ],
   "stock": {
