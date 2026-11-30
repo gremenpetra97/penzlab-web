@@ -20,7 +20,7 @@ export const episodes: Episode[] = [
     number: 1,
     title: 'Az első fizetés',
     date: '2026-11-30',
-    youtubeId: '',
+    youtubeId: 'qsCZTDgJsjw',
     image: '/img/feri30_fejet_fogja.webp',
     thumb: '/img/ep1_thumb.webp',
     lead:
