@@ -90,6 +90,9 @@ def test_to_num():
 
 def test_guess_instrument():
     spec = f.CFG["bots"][1]["instrument_from"]
-    assert f.guess_instrument({"jel": "Index – Nasdaq"}, spec) == "Nasdaq"
+    assert f.guess_instrument({"jel": "Index – Nasdaq"}, spec) == "Nasdaq 100"
+    assert f.guess_instrument({"jel": "Index – SP500"}, spec) == "S&P 500"
+    assert f.guess_instrument({"jel": "london kitörés", "belepo": "1.0832"}, spec) == "EUR/USD"
+    assert f.guess_instrument({"jel": "fibo 61.8", "belepo": "3700.5"}, spec) == "Arany"
     assert f.guess_instrument({"jel": "DAX – kitörő engulfing"}, spec) == "DAX 40"
     assert f.guess_instrument({"jel": "törés 15min"}, spec) == "Arany"

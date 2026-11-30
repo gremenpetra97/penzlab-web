@@ -116,6 +116,11 @@ def table(grid):
 def guess_instrument(rec, spec):
     """Instrumentum a 'jel' szövegéből, ha a táblázatban nincs külön oszlop."""
     for col, pattern, out in spec["rules"]:
+        if pattern.startswith("<"):  # számfeltétel, pl. belépő ár < 10
+            n = to_num(rec.get(col))
+            if n is not None and n < float(pattern[1:]):
+                return out
+            continue
         m = re.search(pattern, rec.get(col, ""), re.I)
         if m:
             return out.replace("{1}", m.group(1).strip() if m.groups() else "")
