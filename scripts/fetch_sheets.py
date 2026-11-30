@@ -37,12 +37,16 @@ def to_num(v):
         return None
 
 
-def pick(rec, columns, value_maps=None):
-    """A config 'columns' listája: [forrás oszlop, megjelenített név]."""
+def pick(rec, columns, value_maps=None, value_formats=None):
+    """A config 'columns' listája: [forrás oszlop, megjelenített név].
+    value_formats: pl. {"Pont (max 7)": "{}/7"} -> "6" helyett "6/7"."""
     out = {}
     for src, label in columns:
         v = rec.get(src, "")
         v = (value_maps or {}).get(src, {}).get(v, v)
+        fmt = (value_formats or {}).get(src)
+        if fmt and v != "":
+            v = fmt.format(v)
         out[label] = v
     return out
 
@@ -173,7 +177,7 @@ def build_stock(sh, sid, c=None):
                     item["label"] = rec.get(label_col, "")
                 top.append(item)
     return {"sample": False, "updated": NOW, "columns": [label for _, label in c["columns"]],
-            "rows": [pick(r, c["columns"]) for r in kept], "top": top}
+            "rows": [pick(r, c["columns"], None, c.get("value_formats")) for r in kept], "top": top}
 
 
 def main():

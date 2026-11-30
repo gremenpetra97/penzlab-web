@@ -68,6 +68,7 @@ def test_stock_skips_dropped_and_grey():
     d = f.build_stock(Fake({"Lista": grid, "MI elemzés": ai}), "id")
     assert [r["Ticker"] for r in d["rows"]] == ["IBEX", "CRCT"]
     assert d["columns"][1] == "Cég" and "P/E" not in d["columns"]
+    assert d["rows"][0]["Pénzlab-pontszám"] == "6/7"
     assert [t["Ticker"] for t in d["top"]] == ["IBEX", "CRCT"]
     assert d["top"][1]["label"] == "MI szerint a legjobb" and "Dátum" not in d["top"][0]
 

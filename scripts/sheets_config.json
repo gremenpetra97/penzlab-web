@@ -129,10 +129,13 @@
       ],
       [
         "Pont (max 7)",
-        "Pont (max 7)"
+        "Pénzlab-pontszám"
       ]
     ],
     "ai_tab": "MI elemzés",
-    "top_n": 10
+    "top_n": 10,
+    "value_formats": {
+      "Pont (max 7)": "{}/7"
+    }
   }
 }

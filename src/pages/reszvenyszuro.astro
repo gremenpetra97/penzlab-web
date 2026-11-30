@@ -35,6 +35,7 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
 
     <section class="section" style="padding-top:40px">
       <h2>A teljes lista <span class="muted" style="font-size:1rem">({rows.length} cég)</span></h2>
+      <p class="muted">A <strong>Pénzlab-pontszám</strong> azt mutatja, hogy a cég a saját, 7 szempontból álló rendszerünk szerint hány pontot ért el. A szempontokat nem tesszük közzé.</p>
       <div class="screen table-wrap">
         <table>
           <thead><tr>{cols.map((c) => <th class:list={{ num: isNum(c) }}>{c}</th>)}</tr></thead>

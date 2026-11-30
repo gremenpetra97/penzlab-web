@@ -8,7 +8,7 @@
     "Ország",
     "Státusz",
     "Hetek a listán",
-    "Pont (max 7)"
+    "Pénzlab-pontszám"
   ],
   "rows": [
     {
@@ -18,7 +18,7 @@
       "Ország": "United States",
       "Státusz": "Stabil",
       "Hetek a listán": "5",
-      "Pont (max 7)": "6"
+      "Pénzlab-pontszám": "6/7"
     },
     {
       "Ticker": "MNDY",
@@ -27,7 +27,7 @@
       "Ország": "Israel",
       "Státusz": "Friss",
       "Hetek a listán": "4",
-      "Pont (max 7)": "6"
+      "Pénzlab-pontszám": "6/7"
     },
     {
       "Ticker": "TBLA",
@@ -36,7 +36,7 @@
       "Ország": "United States",
       "Státusz": "Új",
       "Hetek a listán": "1",
-      "Pont (max 7)": "5"
+      "Pénzlab-pontszám": "5/7"
     },
     {
       "Ticker": "VAL",
@@ -45,7 +45,7 @@
       "Ország": "United States",
       "Státusz": "Új",
       "Hetek a listán": "1",
-      "Pont (max 7)": "5"
+      "Pénzlab-pontszám": "5/7"
     },
     {
       "Ticker": "CRCT",
@@ -54,7 +54,7 @@
       "Ország": "United States",
       "Státusz": "Visszatért",
       "Hetek a listán": "1",
-      "Pont (max 7)": "5"
+      "Pénzlab-pontszám": "5/7"
     }
   ],
   "top": [
