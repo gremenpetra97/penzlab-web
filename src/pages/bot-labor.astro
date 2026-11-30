@@ -27,8 +27,9 @@ const isNum = (rows: Record<string, string>[], c: string) => rows.some((r) => to
           <div class="screen">
             <div class="screen-bar"><i></i><i></i><i></i></div>
             <BotSummary bot={b} />
-            <h3 style="margin-top:28px">Az utolsó {rows.length} lezárt pozíció</h3>
-            <div class="table-wrap">
+            <h3 style="margin-top:28px">Az utolsó {rows.length || ''} lezárt pozíció</h3>
+            {rows.length === 0 && <p class="muted">Ennek a robotnak még nincs éles lezárt pozíciója. Amint lesz, itt jelenik meg.</p>}
+            <div class="table-wrap" hidden={rows.length === 0}>
               <table>
                 <thead><tr>{b.columns.map((c) => <th class:list={{ num: isNum(rows, c) }}>{c}</th>)}</tr></thead>
                 <tbody>

@@ -19,17 +19,36 @@ NOW = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def to_num(v):
+    """Szám a cella elejéről, pl. '-178.5 (kistoppolt)' -> -178.5; '1.234,5' -> 1234.5."""
     if v is None:
         return None
-    s = re.sub(r"[\s$€%]|Ft|USD", "", str(v)).replace(" ", "")
-    if re.fullmatch(r"-?[\d.]+,\d+", s):
-        s = s.replace(".", "").replace(",", ".")
+    s = str(v).replace("\u00a0", "").replace(" ", "")
+    m = re.match(r"[$€]?(-?[\d.,]+)", s)
+    if not m:
+        return None
+    n = m.group(1)
+    if re.fullmatch(r"-?[\d.]+,\d+", n):
+        n = n.replace(".", "").replace(",", ".")
     else:
-        s = s.replace(",", "")
+        n = n.replace(",", "")
     try:
-        return float(s)
+        return float(n)
     except ValueError:
         return None
+
+
+def pick(rec, columns, value_maps=None):
+    """A config 'columns' listája: [forrás oszlop, megjelenített név]."""
+    out = {}
+    for src, label in columns:
+        v = rec.get(src, "")
+        v = (value_maps or {}).get(src, {}).get(v, v)
+        out[label] = v
+    return out
+
+
+def matches(rec, cond):
+    return all(rec.get(k, "").strip().lower() == str(v).lower() for k, v in (cond or {}).items())
 
 
 def find_col(header, wanted, patterns):
@@ -92,62 +111,69 @@ def table(grid):
 
 def build_bot(sh, sid, c):
     header, rows = table(sh.grid(sid, c["tab"]))
-    if not rows:
-        sys.exit(f"A(z) {c['tab']!r} fül üres.")
-    bal_col = find_col(header, c["balance_column"], [r"egyenleg", r"balance", r"számla"])
-    pnl_col = find_col(header, c["pnl_column"], [r"eredm", r"profit", r"p&?l", r"nyeres"])
-    cols = c["columns"] or [h for h in header if h != bal_col]
+    recs = [r for r, _ in rows if matches(r, c.get("only_rows"))]
+    if c.get("sort_by"):
+        recs.sort(key=lambda r: r.get(c["sort_by"], ""))  # ISO dátum: szövegként is jól rendez
+    bal_col, pnl_col = c.get("balance_column"), c.get("pnl_column")
     current = None
     if bal_col:
-        for rec, _ in reversed(rows):
-            current = to_num(rec.get(bal_col))
+        for r in reversed(recs):
+            current = to_num(r.get(bal_col))
             if current is not None:
                 break
-    if current is None:
-        sys.exit(f"Nem találom az aktuális egyenleget. Fejléc: {header} – állítsd be a balance_column-t.")
-    last = [rec for rec, _ in rows[-c["last_n"]:]][::-1]
+    if current is None:  # még nincs vezetett egyenleg: induló tőke + lezárt eredmények
+        current = c["start_balance"] + sum(to_num(r.get(pnl_col)) or 0 for r in recs) if pnl_col else c["start_balance"]
+    labels = [label for _, label in c["columns"]]
+    pnl_label = next((label for src, label in c["columns"] if src == pnl_col), None)
+    last = [pick(r, c["columns"], c.get("value_maps")) for r in recs[-c["last_n"]:]][::-1]
     return {
         "name": c["name"], "description": c.get("description", ""), "currency": c["currency"],
-        "startBalance": c["start_balance"], "currentBalance": current,
-        "columns": cols, "pnlColumn": pnl_col,
-        "positions": [{k: r.get(k, "") for k in cols} for r in last],
+        "startBalance": c["start_balance"], "currentBalance": round(current, 2),
+        "columns": labels, "pnlColumn": pnl_label, "positions": last,
     }
 
 
-def build_stock(sh, sid):
-    c = CFG["stock"]
+def build_stock(sh, sid, c=None):
+    c = c or CFG["stock"]
     tab = c["tab"] or sh.first_tab(sid)
     header, rows = table(sh.grid(sid, tab, with_format=c["skip_grey_rows"]))
+    stop = (c.get("stop_at_row_starting") or "").lower()
     kept = []
     for rec, cells in rows:
+        first = str(cells[0][0]).strip().lower() if cells else ""
+        if stop and first.startswith(stop):
+            break
+        if c.get("skip_rows") and matches(rec, c["skip_rows"]):
+            continue
         if c["skip_grey_rows"]:
             filled = [col for txt, col in cells if str(txt).strip()]
             if filled and sum(is_grey(col) for col in filled) * 2 >= len(filled):
                 continue
         kept.append(rec)
-    ai_col = c["ai_column"]
-    cols = c["columns"] or [h for h in header if h != ai_col]
     top = []
-    if ai_col:
-        top = [{**{k: r.get(k, "") for k in cols[:2]}, "analysis": r[ai_col]}
-               for r in kept if r.get(ai_col)][: c["top_n"]]
-    elif c["ai_tab"]:
-        ah, arows = table(sh.grid(sid, c["ai_tab"]))
-        text_col = find_col(ah, None, [r"elemz", r"analys", r"\bai\b", r"\bmi\b"])
-        label_col = find_col(ah, None, [r"típus", r"cimke", r"címke", r"ok\b", r"label"])
-        date_col = find_col(ah, None, [r"dátum", r"date", r"hét"])
-        if date_col and arows:
-            latest = arows[-1][0].get(date_col)
-            arows = [r for r in arows if r[0].get(date_col) == latest]
-        for rec, _ in arows[-c["top_n"]:]:
-            item = {k: rec.get(k, "") for k in ah if k not in (text_col, label_col, date_col)}
-            item["analysis"] = rec.get(text_col, "")
-            if label_col:
-                item["label"] = rec.get(label_col, "")
-            if item["analysis"]:
+    if c.get("ai_tab"):
+        try:
+            ah, arows = table(sh.grid(sid, c["ai_tab"]))
+        except Exception as e:  # a fül még nem létezik
+            print(f"MI-elemzés fül nem olvasható ({c['ai_tab']}): {e}")
+            ah, arows = [], []
+        if ah:
+            text_col = find_col(ah, None, [r"elemz", r"analys"])
+            label_col = find_col(ah, None, [r"típus", r"tipus", r"címke", r"label"])
+            date_col = find_col(ah, None, [r"dátum", r"datum", r"date"])
+            if date_col and arows:
+                latest = max(r[0].get(date_col, "") for r in arows)
+                arows = [r for r in arows if r[0].get(date_col) == latest]
+            for rec, _ in arows[: c["top_n"]]:
+                if not rec.get(text_col):
+                    continue
+                item = {k: rec.get(k, "") for k in ah if k not in (text_col, label_col, date_col)}
+                item["analysis"] = rec[text_col]
+                if label_col:
+                    item["label"] = rec.get(label_col, "")
                 top.append(item)
-    return {"sample": False, "updated": NOW, "columns": cols,
-            "rows": [{k: r.get(k, "") for k in cols} for r in kept], "top": top}
+    return {"sample": False, "updated": NOW, "columns": [label for _, label in c["columns"]],
+            "rows": [pick(r, c["columns"]) for r in kept], "top": top}
 
 
 def main():

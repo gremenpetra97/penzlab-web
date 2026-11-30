@@ -38,10 +38,11 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
       <div class="screen table-wrap">
         <table>
           <thead><tr>{cols.map((c) => <th class:list={{ num: isNum(c) }}>{c}</th>)}</tr></thead>
-          <tbody>{rows.map((r) => <tr>{cols.map((c) => <td class:list={{ num: isNum(c) }}>{r[c] ?? ''}</td>)}</tr>)}</tbody>
+          <tbody>{rows.map((r) => <tr>{cols.map((c) => <td class:list={{ num: isNum(c) }}>{c === 'Státusz' && /^új/i.test(r[c] ?? '') ? <span class="badge new">{r[c]}</span> : (r[c] ?? '')}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </section>
     <div class="prose" style="margin-bottom:40px"><Disclaimer kind="reszveny" /></div>
   </div>
 </Base>
+<style>.badge.new { border-color: var(--green); color: var(--green); }</style>

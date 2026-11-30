@@ -1,35 +1,65 @@
 {
   "bots": [
     {
-      "name": "1. robot",
+      "name": "Kripto-robot",
+      "description": "Bitcoin és Ethereum.",
       "secret": "BOT1_SHEET_ID",
-      "description": "",
-      "tab": "lezárt",
+      "tab": "Lezart",
       "start_balance": 10000,
       "currency": "USD",
       "last_n": 5,
-      "columns": null,
-      "balance_column": null,
-      "pnl_column": null
+      "only_rows": { "tipus": "élő" },
+      "sort_by": "zaras_ido",
+      "columns": [
+        ["zaras_ido", "Zárás"],
+        ["piac", "Piac"],
+        ["irany", "Irány"],
+        ["belepo", "Belépő"],
+        ["kilepo", "Kilépő"],
+        ["R", "R"],
+        ["eredmeny_usd", "Eredmény ($)"]
+      ],
+      "value_maps": { "irany": { "1": "Long", "-1": "Short" } },
+      "balance_column": "egyenleg_utana",
+      "pnl_column": "eredmeny_usd"
     },
     {
-      "name": "2. robot",
+      "name": "Index-robot",
+      "description": "Tőzsdeindexek és más piacok (pl. Nasdaq, DAX).",
       "secret": "BOT2_SHEET_ID",
-      "description": "",
-      "tab": "lezárt",
+      "tab": "Lezart",
       "start_balance": 10000,
       "currency": "USD",
       "last_n": 5,
-      "columns": null,
-      "balance_column": null,
-      "pnl_column": null
+      "only_rows": { "tipus": "élő" },
+      "sort_by": "zaras_ido",
+      "columns": [
+        ["zaras_ido", "Zárás"],
+        ["irany", "Irány"],
+        ["belepo", "Belépő"],
+        ["kilepo", "Kilépő"],
+        ["R", "R"],
+        ["eredmeny_usd", "Eredmény ($)"]
+      ],
+      "value_maps": { "irany": { "1": "Long", "-1": "Short" } },
+      "balance_column": "egyenleg_utana",
+      "pnl_column": "eredmeny_usd"
     }
   ],
   "stock": {
-    "tab": null,
-    "columns": null,
+    "tab": "Lista",
+    "stop_at_row_starting": "KIESETT",
+    "skip_rows": { "Státusz": "Kiesett" },
     "skip_grey_rows": true,
-    "ai_column": null,
+    "columns": [
+      ["Ticker", "Ticker"],
+      ["Név", "Cég"],
+      ["Szektor", "Szektor"],
+      ["Ország", "Ország"],
+      ["Státusz", "Státusz"],
+      ["Hetek a listán", "Hetek a listán"],
+      ["Pont (max 7)", "Pont (max 7)"]
+    ],
     "ai_tab": "MI elemzés",
     "top_n": 10
   }

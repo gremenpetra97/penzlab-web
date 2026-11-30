@@ -14,7 +14,7 @@ A `.github/workflows/deploy.yml` óránként lefut: a `scripts/fetch_sheets.py` 
 
 GitHub Secrets (Settings → Secrets and variables → Actions):
 - `GOOGLE_SA_JSON`: ugyanaz a szolgáltatásfiók-kulcs, mint a penzlab-bot repóban
-- `BOT1_SHEET_ID`, `BOT2_SHEET_ID`: a két kereskedő robot táblázata
+- `BOT1_SHEET_ID`: a kripto-robot táblázata, `BOT2_SHEET_ID`: az index-robot táblázata (csak az „élő” sorok jelennek meg)
 - `STOCK_SHEET_ID`: a részvényszűrő táblázata
 
 A táblázatokat „Megtekintő” joggal meg kell osztani a szolgáltatásfiók e-mail-címével.

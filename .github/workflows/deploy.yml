@@ -31,7 +31,8 @@ jobs:
           BOT2_SHEET_ID: ${{ secrets.BOT2_SHEET_ID }}
           STOCK_SHEET_ID: ${{ secrets.STOCK_SHEET_ID }}
         run: |
-          pip install -q -r scripts/requirements.txt
+          pip install -q -r scripts/requirements.txt pytest
+          python -m pytest -q tests
           python scripts/fetch_sheets.py
       - uses: actions/setup-node@v4
         with:

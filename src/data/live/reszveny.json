@@ -1,16 +1,74 @@
 {
   "sample": true,
   "updated": "2026-11-30T20:00:00Z",
-  "columns": ["Ticker", "Cég", "Szektor", "Pontszám"],
+  "columns": [
+    "Ticker",
+    "Cég",
+    "Szektor",
+    "Ország",
+    "Státusz",
+    "Hetek a listán",
+    "Pont (max 7)"
+  ],
   "rows": [
-    { "Ticker": "MINTA1", "Cég": "Minta Vállalat A", "Szektor": "Technológia", "Pontszám": "92" },
-    { "Ticker": "MINTA2", "Cég": "Minta Vállalat B", "Szektor": "Egészségügy", "Pontszám": "88" },
-    { "Ticker": "MINTA3", "Cég": "Minta Vállalat C", "Szektor": "Ipar", "Pontszám": "85" },
-    { "Ticker": "MINTA4", "Cég": "Minta Vállalat D", "Szektor": "Fogyasztási cikkek", "Pontszám": "81" },
-    { "Ticker": "MINTA5", "Cég": "Minta Vállalat E", "Szektor": "Energia", "Pontszám": "77" }
+    {
+      "Ticker": "IBEX",
+      "Cég": "IBEX Limited",
+      "Szektor": "Technology",
+      "Ország": "United States",
+      "Státusz": "Stabil",
+      "Hetek a listán": "5",
+      "Pont (max 7)": "6"
+    },
+    {
+      "Ticker": "MNDY",
+      "Cég": "monday.com Ltd.",
+      "Szektor": "Technology",
+      "Ország": "Israel",
+      "Státusz": "Friss",
+      "Hetek a listán": "4",
+      "Pont (max 7)": "6"
+    },
+    {
+      "Ticker": "TBLA",
+      "Cég": "Taboola.com Ltd.",
+      "Szektor": "Communication Services",
+      "Ország": "United States",
+      "Státusz": "Új",
+      "Hetek a listán": "1",
+      "Pont (max 7)": "5"
+    },
+    {
+      "Ticker": "VAL",
+      "Cég": "Valaris Limited",
+      "Szektor": "Energy",
+      "Ország": "United States",
+      "Státusz": "Új",
+      "Hetek a listán": "1",
+      "Pont (max 7)": "5"
+    },
+    {
+      "Ticker": "CRCT",
+      "Cég": "Cricut, Inc.",
+      "Szektor": "Technology",
+      "Ország": "United States",
+      "Státusz": "Visszatért",
+      "Hetek a listán": "1",
+      "Pont (max 7)": "5"
+    }
   ],
   "top": [
-    { "Ticker": "MINTA1", "Cég": "Minta Vállalat A", "label": "Új belépő", "analysis": "Mintaszöveg: ide kerül az MI rövid elemzése a cég pénzügyi mutatóiról (bevétel-növekedés, eladósodottság, jövedelmezőség), vételi ajánlás nélkül." },
-    { "Ticker": "MINTA2", "Cég": "Minta Vállalat B", "label": "Az MI szerint a legerősebb", "analysis": "Mintaszöveg: miért ez kapta a legjobb értékelést a szempontrendszer alapján, és milyen kockázatokat érdemes szem előtt tartani." }
+    {
+      "Ticker": "TBLA",
+      "Cég": "Taboola.com Ltd.",
+      "label": "Új belépő",
+      "analysis": "Mintaszöveg: ide kerül a részvényelemző MI-elemzése, ugyanaz, ami Telegramra megy, vételi ajánlás nélkül."
+    },
+    {
+      "Ticker": "IBEX",
+      "Cég": "IBEX Limited",
+      "label": "MI szerint a legerősebb",
+      "analysis": "Mintaszöveg: miért ez kapta a legjobb értékelést, és milyen kockázatokat érdemes szem előtt tartani."
+    }
   ]
 }
