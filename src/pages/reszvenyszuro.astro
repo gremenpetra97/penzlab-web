@@ -28,7 +28,7 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
             <article class="card">
               {t.label && <span class="badge" style="margin-bottom:10px">{t.label}</span>}
               <h3>{Object.entries(t).filter(([k, v]) => k !== 'analysis' && k !== 'label' && v).map(([, v]) => v).join(' · ')}</h3>
-              <p>{t.analysis}</p>
+              <p style="white-space:pre-line">{t.analysis}</p>
             </article>
           ))}
         </div>
