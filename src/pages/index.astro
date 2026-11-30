@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import BotSummary from '../components/BotSummary.astro';
+import bot from '../data/live/bot.json';
+import { site } from '../data/site';
+import { episodes } from '../data/episodes';
+import { huDate } from '../lib/format';
+const latest = episodes[0];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">Pénzügyek a 20-as éveid elejére</span>
+        <h1>{site.slogan}<span class="neon-g">.</span></h1>
+        <p class="lead">
+          Első fizetés, albérlet, vésztartalék, aztán a befektetések a legbiztonságosabbtól a legkockázatosabbig.
+          Mi a Pénzlabnál úgy magyarázzuk el, mint egy okos barát, nem mint egy tanár.
+        </p>
+        <div class="ctas">
+          <a class="btn" href={`/epizodok/${latest.slug}/`}>Nézd meg a legújabb részt</a>
+          <a class="btn alt" href="/szojegyzek/">Szójegyzék</a>
+        </div>
+      </div>
+      <figure class="hero-img">
+        <img src="/img/feri32_hatulrol_laptop.webp" alt="Feri késő este a laptopja előtt, a fejét fogja" width="1680" height="944" />
+        <img class="hero-logo" src="/img/logo-dark.png" alt="" width="120" height="122" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Ki az a Feri?</span>
+      <div class="grid grid-2 feri">
+        <div>
+          <h2>22 éves, első munkahely, első fizetés. És fogalma sincs, mit kezdjen vele.</h2>
+        </div>
+        <div>
+          <p>
+            Feri junior minőségügyi mérnök egy autóipari beszállítónál, Budapesten. Minden részben egy valós
+            helyzetbe kerül: elköltözik, elfogy a pénz hó végén, a barátai pedig mind mást mondanak.
+            Kristóf kriptózna, Bori mindent bankban tartana, Nagyi állampapírra esküszik.
+          </p>
+          <p class="muted">Feri hibázik, kérdez és fejlődik. Te pedig vele együtt tanulsz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg">
+    <div class="wrap">
+      <span class="eyebrow">Legújabb rész · {huDate(latest.date)}</span>
+      <a class="latest card" href={`/epizodok/${latest.slug}/`}>
+        <img src={latest.image} alt="" width="1680" height="944" loading="lazy" />
+        <div>
+          <h2>{latest.number}. rész: {latest.title}</h2>
+          <p>{latest.lead}</p>
+          <span class="more">Tovább a részhez →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Mit találsz itt?</span>
+      <div class="grid grid-4">
+        <a class="card" href="/epizodok/"><h3>Epizódok</h3><p>Minden rész számokkal, táblázatokkal és a lényeg röviden.</p></a>
+        <a class="card" href="/szojegyzek/"><h3>Szójegyzék</h3><p>Infláció, alapkamat, ETF… érthetően, egy helyen.</p></a>
+        <a class="card" href="/bot-labor/"><h3>Bot-labor</h3><p>A kereskedő robotunk naplója, élőben, veszteségekkel együtt.</p></a>
+        <a class="card" href="/reszvenyszuro/"><h3>Részvényszűrő</h3><p>Hetente frissülő lista a saját szempontrendszerünk alapján.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i></div>
+        <span class="eyebrow">Bot-labor · élő számlák</span>
+        {bot.bots.map((b, i) => (
+          <div style={i > 0 ? 'margin-top:28px;padding-top:24px;border-top:1px solid var(--line)' : ''}>
+            <h3>{b.name}</h3>
+            <BotSummary bot={b} />
+          </div>
+        ))}
+        <p style="margin-top:20px"><a href="/bot-labor/">A legutóbbi lezárt pozíciók →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 56px 0 40px; background: radial-gradient(ellipse at 80% 20%, rgba(159,196,138,.08), transparent 55%); }
+  .hero-in { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .hero-in { grid-template-columns: 1.05fr 1fr; } }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 560px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero-img { margin: 0; position: relative; }
+  .hero-img > img:first-child { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .hero-logo { position: absolute; right: 10px; bottom: -22px; width: clamp(64px, 12vw, 96px); height: auto; filter: drop-shadow(0 0 14px rgba(224,122,95,.45)); animation: pulse 3.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(159,196,138,.55)); } }
+  @media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; } }
+  .feri { align-items: start; }
+  .alt-bg { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .latest { display: grid; gap: 24px; padding: 0; overflow: hidden; }
+  .latest img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/9; }
+  .latest > div { padding: 0 22px 24px; }
+  @media (min-width: 800px) { .latest { grid-template-columns: 1.1fr 1fr; align-items: center; } .latest > div { padding: 24px 28px 24px 0; } }
+  .more { color: var(--green); font-family: var(--display); font-weight: 600; display: inline-block; margin-top: 12px; }
+</style>

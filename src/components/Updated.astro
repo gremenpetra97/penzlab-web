@@ -1,0 +1,10 @@
+---
+interface Props { iso: string; sample?: boolean }
+const { iso, sample } = Astro.props;
+const d = new Date(iso);
+const txt = d.toLocaleString('hu-HU', { timeZone: 'Europe/Budapest', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+---
+<p class="muted" style="font-size:.9rem">
+  Utolsó frissítés: {txt}
+  {sample && <span class="badge sample" style="margin-left:8px">Mintaadat – a táblázat bekötése után valódi</span>}
+</p>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { episodes } from '../../data/episodes';
+import { huDate } from '../../lib/format';
+---
+<Base title="Epizódok" description="A Pénzlab összes része: Feri története az első fizetéstől a befektetésekig.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Epizódok</span>
+      <h1>Feri útja, részről részre</h1>
+      <p>Kéthetente új rész. Mindegyik önmagában is érthető, de sorban nézve látod, hogyan alakul Feri havi terve.</p>
+    </header>
+    <div class="grid grid-3" style="margin-bottom:48px">
+      {episodes.map((e) => (
+        <a class="card ep" href={`/epizodok/${e.slug}/`}>
+          <img src={e.image} alt="" width="1680" height="944" loading="lazy" />
+          <span class="eyebrow">{e.number}. rész · {huDate(e.date)}</span>
+          <h3>{e.title}</h3>
+          <p>{e.lead}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .ep { padding: 0 0 20px; overflow: hidden; }
+  .ep img { aspect-ratio: 16/9; object-fit: cover; width: 100%; margin-bottom: 16px; }
+  .ep .eyebrow, .ep h3, .ep p { padding: 0 20px; }
+</style>

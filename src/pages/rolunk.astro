@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Rólunk" description="Mi az a Pénzlab, és kinek szól?">
+  <div class="wrap prose">
+    <header class="page-head">
+      <span class="eyebrow">Rólunk</span>
+      <h1>Mi a Pénzlab?</h1>
+    </header>
+    <p>A Pénzlab egy magyar pénzügyi csatorna azoknak, akik most kezdenek dolgozni, és most kapnak először saját fizetést. Abból indulunk ki, amit mi is hiányoltunk: hogy az iskolában senki nem mondta el, mi történik a bruttó béreddel, mennyit érdemes félretenni, és mi a különbség egy bankbetét és egy ETF között.</p>
+    <p>A videókat Feri története viszi: ő 22 éves, első munkahelyén dolgozik, és ugyanazokba a helyzetekbe kerül, mint te. Mi a Pénzlabnál elmagyarázzuk a lehetőségeket és a kockázatokat, de soha nem mondjuk meg, mit vegyél.</p>
+    <h2>Az ív</h2>
+    <ol>
+      <li>Havi költségvetés: hová menjen a fizetés</li>
+      <li>Pénzügyi alapfogalmak</li>
+      <li>Gazdasági adatok, és mit jelentenek a pénztárcádnak</li>
+      <li>Mit kezdj a félretett pénzzel: áttekintés kockázat szerint</li>
+      <li>Befektetési formák egyenként, a bankbetéttől a tőkeáttétes kereskedésig</li>
+    </ol>
+    <h2>Hol találsz minket?</h2>
+    <p>{site.social.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener" target="_blank">{s.name}</a></>)}</p>
+    <div style="height:40px"></div>
+  </div>
+</Base>

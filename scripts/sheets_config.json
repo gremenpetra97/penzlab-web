@@ -1,0 +1,36 @@
+{
+  "bots": [
+    {
+      "name": "1. robot",
+      "secret": "BOT1_SHEET_ID",
+      "description": "",
+      "tab": "lezárt",
+      "start_balance": 10000,
+      "currency": "USD",
+      "last_n": 5,
+      "columns": null,
+      "balance_column": null,
+      "pnl_column": null
+    },
+    {
+      "name": "2. robot",
+      "secret": "BOT2_SHEET_ID",
+      "description": "",
+      "tab": "lezárt",
+      "start_balance": 10000,
+      "currency": "USD",
+      "last_n": 5,
+      "columns": null,
+      "balance_column": null,
+      "pnl_column": null
+    }
+  ],
+  "stock": {
+    "tab": null,
+    "columns": null,
+    "skip_grey_rows": true,
+    "ai_column": null,
+    "ai_tab": "MI elemzés",
+    "top_n": 10
+  }
+}

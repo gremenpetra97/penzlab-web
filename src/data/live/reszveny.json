@@ -1,0 +1,16 @@
+{
+  "sample": true,
+  "updated": "2026-11-30T20:00:00Z",
+  "columns": ["Ticker", "Cég", "Szektor", "Pontszám"],
+  "rows": [
+    { "Ticker": "MINTA1", "Cég": "Minta Vállalat A", "Szektor": "Technológia", "Pontszám": "92" },
+    { "Ticker": "MINTA2", "Cég": "Minta Vállalat B", "Szektor": "Egészségügy", "Pontszám": "88" },
+    { "Ticker": "MINTA3", "Cég": "Minta Vállalat C", "Szektor": "Ipar", "Pontszám": "85" },
+    { "Ticker": "MINTA4", "Cég": "Minta Vállalat D", "Szektor": "Fogyasztási cikkek", "Pontszám": "81" },
+    { "Ticker": "MINTA5", "Cég": "Minta Vállalat E", "Szektor": "Energia", "Pontszám": "77" }
+  ],
+  "top": [
+    { "Ticker": "MINTA1", "Cég": "Minta Vállalat A", "label": "Új belépő", "analysis": "Mintaszöveg: ide kerül az MI rövid elemzése a cég pénzügyi mutatóiról (bevétel-növekedés, eladósodottság, jövedelmezőség), vételi ajánlás nélkül." },
+    { "Ticker": "MINTA2", "Cég": "Minta Vállalat B", "label": "Az MI szerint a legerősebb", "analysis": "Mintaszöveg: miért ez kapta a legjobb értékelést a szempontrendszer alapján, és milyen kockázatokat érdemes szem előtt tartani." }
+  ]
+}

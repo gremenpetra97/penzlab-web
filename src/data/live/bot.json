@@ -1,0 +1,122 @@
+{
+  "sample": true,
+  "updated": "2026-11-30T20:00:00Z",
+  "bots": [
+    {
+      "name": "1. robot",
+      "description": "",
+      "currency": "USD",
+      "startBalance": 10000,
+      "currentBalance": 10412.35,
+      "columns": [
+        "Zárás",
+        "Eszköz",
+        "Irány",
+        "Belépő ár",
+        "Záró ár",
+        "Eredmény ($)"
+      ],
+      "pnlColumn": "Eredmény ($)",
+      "positions": [
+        {
+          "Zárás": "2026-11-29",
+          "Eszköz": "MINTA-1",
+          "Irány": "Long",
+          "Belépő ár": "100.00",
+          "Záró ár": "103.20",
+          "Eredmény ($)": "64.00"
+        },
+        {
+          "Zárás": "2026-11-27",
+          "Eszköz": "MINTA-2",
+          "Irány": "Short",
+          "Belépő ár": "52.10",
+          "Záró ár": "53.00",
+          "Eredmény ($)": "-34.50"
+        },
+        {
+          "Zárás": "2026-11-25",
+          "Eszköz": "MINTA-3",
+          "Irány": "Long",
+          "Belépő ár": "12.40",
+          "Záró ár": "12.95",
+          "Eredmény ($)": "88.70"
+        },
+        {
+          "Zárás": "2026-11-21",
+          "Eszköz": "MINTA-4",
+          "Irány": "Long",
+          "Belépő ár": "220.00",
+          "Záró ár": "217.10",
+          "Eredmény ($)": "-41.90"
+        },
+        {
+          "Zárás": "2026-11-18",
+          "Eszköz": "MINTA-5",
+          "Irány": "Short",
+          "Belépő ár": "75.30",
+          "Záró ár": "72.80",
+          "Eredmény ($)": "57.10"
+        }
+      ]
+    },
+    {
+      "name": "2. robot",
+      "description": "",
+      "currency": "USD",
+      "startBalance": 10000,
+      "currentBalance": 9731.8,
+      "columns": [
+        "Zárás",
+        "Eszköz",
+        "Irány",
+        "Belépő ár",
+        "Záró ár",
+        "Eredmény ($)"
+      ],
+      "pnlColumn": "Eredmény ($)",
+      "positions": [
+        {
+          "Zárás": "2026-11-29",
+          "Eszköz": "MINTA-6",
+          "Irány": "Long",
+          "Belépő ár": "100.00",
+          "Záró ár": "103.20",
+          "Eredmény ($)": "-51.2"
+        },
+        {
+          "Zárás": "2026-11-27",
+          "Eszköz": "MINTA-7",
+          "Irány": "Short",
+          "Belépő ár": "52.10",
+          "Záró ár": "53.00",
+          "Eredmény ($)": "27.6"
+        },
+        {
+          "Zárás": "2026-11-25",
+          "Eszköz": "MINTA-8",
+          "Irány": "Long",
+          "Belépő ár": "12.40",
+          "Záró ár": "12.95",
+          "Eredmény ($)": "-70.96"
+        },
+        {
+          "Zárás": "2026-11-21",
+          "Eszköz": "MINTA-9",
+          "Irány": "Long",
+          "Belépő ár": "220.00",
+          "Záró ár": "217.10",
+          "Eredmény ($)": "33.52"
+        },
+        {
+          "Zárás": "2026-11-18",
+          "Eszköz": "MINTA-10",
+          "Irány": "Short",
+          "Belépő ár": "75.30",
+          "Záró ár": "72.80",
+          "Eredmény ($)": "-45.68"
+        }
+      ]
+    }
+  ]
+}

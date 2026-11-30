@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import BotSummary from '../components/BotSummary.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import Updated from '../components/Updated.astro';
+import bot from '../data/live/bot.json';
+import { toNum, signClass } from '../lib/format';
+type Row = Record<string, string>;
+const bots = bot.bots as unknown as { name: string; description: string; currency: string; startBalance: number; currentBalance: number; columns: string[]; pnlColumn: string | null; positions: Row[] }[];
+const isNum = (rows: Record<string, string>[], c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.every((r) => !r[c] || toNum(r[c]) !== null);
+---
+<Base title="Bot-labor" description="A Pénzlab kereskedő robotjának élő naplója: induló tőke, aktuális egyenleg és az utolsó 5 lezárt pozíció.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Bot-labor</span>
+      <h1>A robotjaink számlája, <span class="neon-b">szépítés nélkül</span></h1>
+      <p>Saját fejlesztésű kereskedő robotok futnak nálunk. Itt automatikusan megjelenik az egyenlegük és a legutóbbi lezárt pozícióik, a nyerők és a vesztesek is.</p>
+      <Updated iso={bot.updated} sample={bot.sample} />
+    </header>
+
+    {bots.map((b) => {
+      const rows = b.positions;
+      return (
+        <section class="bot">
+          <h2>{b.name}</h2>
+          {b.description && <p class="muted">{b.description}</p>}
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i></div>
+            <BotSummary bot={b} />
+            <h3 style="margin-top:28px">Az utolsó {rows.length} lezárt pozíció</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>{b.columns.map((c) => <th class:list={{ num: isNum(rows, c) }}>{c}</th>)}</tr></thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr>{b.columns.map((c) => (
+                      <td class:list={[{ num: isNum(rows, c) }, c === b.pnlColumn && signClass(toNum(r[c]))]}>{r[c] ?? ''}</td>
+                    ))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="prose" style="margin-bottom:40px">
+      <h2>Miért tesszük ezt közzé?</h2>
+      <p>A neten mindenki a nyerő trade-jeit mutatja. Mi azt szeretnénk megmutatni, hogyan néz ki egy automata kereskedési rendszer a valóságban: a vesztes napokkal együtt. A tőkeáttétről és a robotos kereskedésről a sorozat végén külön részben lesz szó.</p>
+      <Disclaimer kind="bot" />
+    </section>
+  </div>
+</Base>
+<style>.bot { padding-top: 40px; }</style>

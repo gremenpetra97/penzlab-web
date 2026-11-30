@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import Updated from '../components/Updated.astro';
+import data from '../data/live/reszveny.json';
+import { toNum } from '../lib/format';
+const cols: string[] = data.columns;
+const rows = data.rows as Record<string, string>[];
+const top = data.top as { label?: string; analysis: string; [k: string]: string | undefined }[];
+const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.every((r) => !r[c] || toNum(r[c]) !== null);
+---
+<Base title="Részvényszűrő" description="Hetente frissülő részvénylista a Pénzlab saját, pénzügyi adatokon alapuló szűrési szempontjai alapján.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Részvényszűrő · hetente frissül</span>
+      <h1>Mely cégek mennek át <span class="neon-g">a szűrőnkön?</span></h1>
+      <p>Egy saját program minden héten végignézi a cégek pénzügyi adatait, és egy szempontrendszer alapján szűr. Itt az aktuális lista. A heti új belépőkhöz és a legerősebbnek ítélt cégekhez rövid MI-elemzés is tartozik, vételi ajánlás nélkül.</p>
+      <Updated iso={data.updated} sample={data.sample} />
+    </header>
+
+    {top.length > 0 && (
+      <section>
+        <h2>A hét kiemeltjei rövid elemzéssel</h2>
+        <div class="grid grid-2">
+          {top.map((t) => (
+            <article class="card">
+              {t.label && <span class="badge" style="margin-bottom:10px">{t.label}</span>}
+              <h3>{Object.entries(t).filter(([k, v]) => k !== 'analysis' && k !== 'label' && v).map(([, v]) => v).join(' · ')}</h3>
+              <p>{t.analysis}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section" style="padding-top:40px">
+      <h2>A teljes lista <span class="muted" style="font-size:1rem">({rows.length} cég)</span></h2>
+      <div class="screen table-wrap">
+        <table>
+          <thead><tr>{cols.map((c) => <th class:list={{ num: isNum(c) }}>{c}</th>)}</tr></thead>
+          <tbody>{rows.map((r) => <tr>{cols.map((c) => <td class:list={{ num: isNum(c) }}>{r[c] ?? ''}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+    <div class="prose" style="margin-bottom:40px"><Disclaimer kind="reszveny" /></div>
+  </div>
+</Base>

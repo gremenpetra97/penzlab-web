@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import { episodes, type Episode } from '../../data/episodes';
+import { huDate } from '../../lib/format';
+export function getStaticPaths() {
+  return episodes.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Episode };
+---
+<Base title={`${e.number}. rész: ${e.title}`} description={e.lead} image={e.image}>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">{e.number}. rész · {huDate(e.date)}</span>
+      <h1>{e.title}</h1>
+      <p>{e.lead}</p>
+    </header>
+
+    <div class="video">
+      {e.youtubeId ? (
+        <iframe src={`https://www.youtube-nocookie.com/embed/${e.youtubeId}`} title={e.title} loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      ) : (
+        <div class="video-ph"><img src={e.image} alt="" width="1680" height="944" /><span>A videó hamarosan itt lesz</span></div>
+      )}
+    </div>
+
+    {e.keyNumbers && (
+      <section class="section" style="padding-bottom:0">
+        <h2>A számok</h2>
+        <div class="screen">
+          <div class="screen-bar"><i></i><i></i><i></i></div>
+          <div class="grid grid-4">
+            {e.keyNumbers.map((k, i) => (
+              <div class="stat">
+                <span class="label">{k.label}</span>
+                <span class:list={['value', i === e.keyNumbers!.length - 1 && 'neon-g', k.value.startsWith('−') && 'neg']}>{k.value}</span>
+                {k.note && <span class="label">{k.note}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section grid grid-2" style="align-items:start">
+      <div class="prose">
+        <h2>A lényeg</h2>
+        <ul>{e.takeaways.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      {e.table && (
+        <div>
+          <h2>{e.table.caption}</h2>
+          <div class="screen table-wrap">
+            <table>
+              <thead><tr>{e.table.head.map((h, i) => <th class:list={{ num: i > 0 }}>{h}</th>)}</tr></thead>
+              <tbody>{e.table.rows.map((r) => <tr>{r.map((c, i) => <td class:list={{ num: i > 0 }}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+
+    {e.next && (
+      <section class="screen" style="margin-bottom:48px">
+        <span class="eyebrow">Következő részben</span>
+        <p style="margin:0;font-size:1.1rem">{e.next}</p>
+      </section>
+    )}
+  </div>
+</Base>
+<style>
+  .video { aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+  .video-ph { position: relative; height: 100%; }
+  .video-ph img { width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .video-ph span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 1.3rem; color: var(--green); text-shadow: var(--glow-green); }
+</style>

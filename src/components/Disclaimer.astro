@@ -1,0 +1,10 @@
+---
+interface Props { kind?: 'bot' | 'reszveny' }
+const { kind = 'bot' } = Astro.props;
+---
+<p class="notice">
+  <strong>Fontos:</strong>
+  {kind === 'bot'
+    ? 'Ez a Pénzlab saját kísérleti kereskedő robotjainak naplója, oktatási célból tesszük közzé. Nem befektetési ajánlás és nem jelzés arra, hogy bármit vegyél vagy eladj. A múltbeli eredmény nem garancia a jövőre, a tőkeáttétes kereskedésben a teljes tőke elveszhet.'
+    : 'A lista a Pénzlab saját, pénzügyi adatokon alapuló szűrési szempontrendszerének automatikus eredménye, oktatási célból. Nem befektetési ajánlás, nem vételi vagy eladási javaslat. Mielőtt bármibe befektetsz, járj utána magad, és vedd figyelembe a saját helyzetedet.'}
+</p>

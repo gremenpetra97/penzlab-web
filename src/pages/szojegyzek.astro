@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { glossary } from '../data/glossary';
+const groups = [...new Set(glossary.map((g) => g.group))];
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Szójegyzék" description="Pénzügyi alapfogalmak érthetően: bruttó és nettó bér, infláció, alapkamat, ETF és a többi.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Szójegyzék</span>
+      <h1>Pénzügyi fogalmak, <span class="neon-g">emberi nyelven</span></h1>
+      <p>Amit a hírekben hallasz, a bérpapíron látsz vagy a barátaid emlegetnek. Röviden, példával.</p>
+      <input id="q" type="search" placeholder="Keresés, pl. infláció" aria-label="Keresés a szójegyzékben" />
+    </header>
+    <nav class="chips">{groups.map((g) => <a href={`#${slug(g)}`}>{g}</a>)}</nav>
+    {groups.map((g) => (
+      <section class="grp" id={slug(g)}>
+        <h2>{g}</h2>
+        <dl class="grid grid-2">
+          {glossary.filter((t) => t.group === g).map((t) => (
+            <div class="card term" id={slug(t.term)} data-q={`${t.term} ${t.text}`.toLowerCase()}>
+              <dt><h3>{t.term}</h3></dt>
+              <dd>
+                <p>{t.text}</p>
+                {t.episode && <a class="badge" href="/epizodok/">{t.episode}. részben</a>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+    <div style="height:40px"></div>
+  </div>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  q?.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.term').forEach((el) => { el.hidden = !!v && !el.dataset.q!.includes(v); });
+    document.querySelectorAll<HTMLElement>('.grp').forEach((s) => { s.hidden = !s.querySelector('.term:not([hidden])'); });
+  });
+</script>
+<style>
+  #q { margin-top: 12px; width: 100%; max-width: 460px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+  #q:focus { outline: none; border-color: var(--green); box-shadow: var(--glow-green); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chips a { text-decoration: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .9rem; }
+  .chips a:hover { color: var(--green); border-color: var(--green); }
+  .grp { padding-top: 32px; }
+  dl { margin: 0; } dd { margin: 0; }
+  .term .badge { margin-top: 12px; text-decoration: none; }
+  [hidden] { display: none !important; }
+</style>

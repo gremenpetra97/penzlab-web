@@ -1,0 +1,14 @@
+---
+import { money, pct, signClass } from '../lib/format';
+interface Props { bot: { currency: string; startBalance: number; currentBalance: number } }
+const { bot } = Astro.props;
+const diff = bot.currentBalance - bot.startBalance;
+const p = (diff / bot.startBalance) * 100;
+---
+<div class="grid grid-4 stats">
+  <div class="stat"><span class="label">Induló tőke</span><span class="value">{money(bot.startBalance, bot.currency)}</span></div>
+  <div class="stat"><span class="label">Aktuális egyenleg</span><span class="value neon-g">{money(bot.currentBalance, bot.currency)}</span></div>
+  <div class="stat"><span class="label">Eredmény</span><span class:list={['value', signClass(diff)]}>{diff > 0 ? '+' : ''}{money(diff, bot.currency)}</span></div>
+  <div class="stat"><span class="label">Eredmény %</span><span class:list={['value', signClass(diff)]}>{pct(p)}</span></div>
+</div>
+<style>.stats { gap: 24px; } @media (max-width: 719px) { .stats { grid-template-columns: 1fr 1fr; } }</style>
