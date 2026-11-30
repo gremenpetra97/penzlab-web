@@ -1,0 +1,22 @@
+---
+// YouTube-bélyegkép lejátszás gombbal; kattintásra a videó YouTube-on nyílik meg.
+// Saját képet használ, így a látogatótól semmit nem kér le a YouTube, amíg nem kattint.
+import { site } from '../data/site';
+interface Props { youtubeId?: string; image: string; title: string }
+const { youtubeId, image, title } = Astro.props;
+const yt = site.social.find((s) => s.name === 'YouTube')?.url;
+const href = youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : yt;
+---
+<a class="vt" href={href} target="_blank" rel="noopener" aria-label={`${title} – megnézem YouTube-on`}>
+  <img src={image} alt="" width="1280" height="720" loading="lazy" />
+  <span class="play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e07a5f"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+  <span class="cap">{youtubeId ? 'Megnézem YouTube-on ↗' : 'Hamarosan a YouTube-on ↗'}</span>
+</a>
+<style>
+  .vt { position: relative; display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .vt img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .3s, opacity .3s; }
+  .vt:hover img { transform: scale(1.02); opacity: .9; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; filter: drop-shadow(0 4px 14px rgba(0,0,0,.5)); transition: transform .2s; }
+  .vt:hover .play { transform: scale(1.1); }
+  .cap { position: absolute; left: 12px; bottom: 12px; background: rgba(30,26,20,.85); color: var(--text); font-family: var(--display); font-size: .85rem; padding: 6px 12px; border-radius: 999px; }
+</style>

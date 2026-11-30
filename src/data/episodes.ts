@@ -6,6 +6,7 @@ export type Episode = {
   date: string; // YYYY-MM-DD
   youtubeId?: string;
   image: string;
+  thumb?: string; // YouTube-bélyegkép (16:9)
   lead: string;
   keyNumbers?: { label: string; value: string; note?: string }[];
   takeaways: string[];
@@ -21,6 +22,7 @@ export const episodes: Episode[] = [
     date: '2026-11-30',
     youtubeId: '',
     image: '/img/feri30_fejet_fogja.webp',
+    thumb: '/img/ep1_thumb.webp',
     lead:
       'Feri 22 éves, most kezdett junior minőségügyi mérnökként egy autóipari beszállítónál. Az interjún 700 000 forintról volt szó, a számláján mégis kevesebb jelent meg. Ráadásul most költözne el otthonról. Mi lesz most?',
     keyNumbers: [

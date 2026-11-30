@@ -13,7 +13,7 @@ import { huDate } from '../../lib/format';
     <div class="grid grid-3" style="margin-bottom:48px">
       {episodes.map((e) => (
         <a class="card ep" href={`/epizodok/${e.slug}/`}>
-          <img src={e.image} alt="" width="1680" height="944" loading="lazy" />
+          <img src={e.thumb ?? e.image} alt="" width="1680" height="944" loading="lazy" />
           <span class="eyebrow">{e.number}. rész · {huDate(e.date)}</span>
           <h3>{e.title}</h3>
           <p>{e.lead}</p>

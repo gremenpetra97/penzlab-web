@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { episodes, type Episode } from '../../data/episodes';
 import { huDate } from '../../lib/format';
+import VideoThumb from '../../components/VideoThumb.astro';
 export function getStaticPaths() {
   return episodes.map((e) => ({ params: { slug: e.slug }, props: { e } }));
 }
@@ -15,14 +16,7 @@ const { e } = Astro.props as { e: Episode };
       <p>{e.lead}</p>
     </header>
 
-    <div class="video">
-      {e.youtubeId ? (
-        <iframe src={`https://www.youtube-nocookie.com/embed/${e.youtubeId}`} title={e.title} loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      ) : (
-        <div class="video-ph"><img src={e.image} alt="" width="1680" height="944" /><span>A videó hamarosan itt lesz</span></div>
-      )}
-    </div>
+    <VideoThumb youtubeId={e.youtubeId} image={e.thumb ?? e.image} title={e.title} />
 
     {e.keyNumbers && (
       <section class="section" style="padding-bottom:0">
@@ -68,10 +62,3 @@ const { e } = Astro.props as { e: Episode };
     )}
   </div>
 </Base>
-<style>
-  .video { aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
-  .video iframe { width: 100%; height: 100%; border: 0; }
-  .video-ph { position: relative; height: 100%; }
-  .video-ph img { width: 100%; height: 100%; object-fit: cover; opacity: .45; }
-  .video-ph span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 1.3rem; color: var(--green); text-shadow: var(--glow-green); }
-</style>
