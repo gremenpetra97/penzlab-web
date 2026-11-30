@@ -10,6 +10,7 @@
       "currentBalance": 10000,
       "columns": [
         "Zárás",
+        "Instrumentum",
         "Irány",
         "Belépő",
         "Kilépő",

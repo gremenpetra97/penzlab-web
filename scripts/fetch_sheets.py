@@ -127,9 +127,11 @@ def build_bot(sh, sid, c):
                 break
     if current is None:  # még nincs vezetett egyenleg: induló tőke + lezárt eredmények
         current = c["start_balance"] + sum(to_num(r.get(pnl_col)) or 0 for r in recs) if pnl_col else c["start_balance"]
-    labels = [label for _, label in c["columns"]]
-    pnl_label = next((label for src, label in c["columns"] if src == pnl_col), None)
-    last = [pick(r, c["columns"], c.get("value_maps")) for r in recs[-c["last_n"]:]][::-1]
+    # ha egy oszlop nincs a táblázatban (pl. még nincs 'piac'), ne jelenjen meg üresen
+    cols = [(src, label) for src, label in c["columns"] if src in header]
+    labels = [label for _, label in cols]
+    pnl_label = next((label for src, label in cols if src == pnl_col), None)
+    last = [pick(r, cols, c.get("value_maps")) for r in recs[-c["last_n"]:]][::-1]
     return {
         "name": c["name"], "description": c.get("description", ""), "currency": c["currency"],
         "startBalance": c["start_balance"], "currentBalance": round(current, 2),

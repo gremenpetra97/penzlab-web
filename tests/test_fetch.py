@@ -46,6 +46,7 @@ def test_bot_live_only_sorted_balance():
     assert b["positions"][0]["Irány"] == "Long" and b["positions"][1]["Irány"] == "Short"
     assert all("árnyék" not in str(p) for p in b["positions"])
     assert b["pnlColumn"] == "Eredmény ($)"
+    assert "Instrumentum" not in b["columns"]  # nincs 'piac' oszlop -> nem jelenik meg
 
 
 def test_bot_without_live_rows_keeps_start():
@@ -53,6 +54,7 @@ def test_bot_without_live_rows_keeps_start():
     r = ["x", "kripto", "A", "Bitcoin", "árnyék", "a", "2026-11-22", "-1", "1", "2", "0.9", "0.0", "ok", "168", "0", ""]
     b = f.build_bot(Fake({"Lezart": g([hdr, r])}), "id", f.CFG["bots"][0])
     assert b["currentBalance"] == 10000 and b["positions"] == []
+    assert b["columns"][1] == "Instrumentum"
 
 
 def test_stock_skips_dropped_and_grey():
