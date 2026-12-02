@@ -1,0 +1,106 @@
+{
+  "het_vasarnap": "2026-11-29",
+  "idoszak": "nov. 23. – nov. 29.",
+  "robotok": [
+    {
+      "nev": "Kereskedő robot 1",
+      "indulo": 10000.0,
+      "het_eleji": 10000.0,
+      "het_vegi": 10000.0,
+      "heti_usd": 0.0,
+      "heti_pct": 0.0,
+      "indulas_ota_pct": 0.0,
+      "kotesek": [],
+      "nyero": 0,
+      "gorbe": [
+        10000.0
+      ]
+    },
+    {
+      "nev": "Kereskedő robot 2",
+      "indulo": 10000.0,
+      "het_eleji": 12647.13,
+      "het_vegi": 12093.75,
+      "heti_usd": -553.38,
+      "heti_pct": -4.38,
+      "indulas_ota_pct": 20.94,
+      "kotesek": [
+        {
+          "zaras": "2026-11-24 14:00:00",
+          "instrumentum": "DAX 40",
+          "irany": "Long",
+          "eredmeny": -125.48,
+          "egyenleg": 12521.65
+        },
+        {
+          "zaras": "2026-11-25 20:15:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "eredmeny": -214.29,
+          "egyenleg": 12307.36
+        },
+        {
+          "zaras": "2026-11-25 20:15:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "eredmeny": -213.61,
+          "egyenleg": 12093.75
+        }
+      ],
+      "nyero": 0,
+      "gorbe": [
+        12647.13,
+        12521.65,
+        12307.36,
+        12093.75
+      ]
+    }
+  ],
+  "reszveny": {
+    "top5": [
+      {
+        "ticker": "VOXR",
+        "ceg": "Vox Royalty Corp.",
+        "pont": "7/7",
+        "statusz": "Visszatért"
+      },
+      {
+        "ticker": "NRDS",
+        "ceg": "NerdWallet, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil"
+      },
+      {
+        "ticker": "RELY",
+        "ceg": "Remitly Global, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil"
+      },
+      {
+        "ticker": "BZ",
+        "ceg": "KANZHUN LIMITED - American Depo",
+        "pont": "7/7",
+        "statusz": "Stabil"
+      },
+      {
+        "ticker": "KRT",
+        "ceg": "Karat Packaging Inc.",
+        "pont": "7/7",
+        "statusz": "Friss"
+      }
+    ],
+    "uj": [
+      "TBLA",
+      "VAL",
+      "VINP",
+      "RERE",
+      "DLO"
+    ],
+    "visszatert": [
+      "VOXR",
+      "CRCT"
+    ],
+    "kiesett": [],
+    "kiemeles": null
+  }
+}
