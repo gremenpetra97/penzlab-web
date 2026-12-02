@@ -1,0 +1,50 @@
+name: Heti robot-reels képek
+
+# Vasárnap délben elkészíti a heti kereskedő robot és részvényszűrő reels képeit a Google táblázatokból.
+# Az eredmény a futás "Artifacts" részében: heti-kepek-<vasárnap dátuma> (zip, 30 napig).
+on:
+  schedule:
+    - cron: "7 11 * * 0"   # vasárnap 12:07 budapesti téli idő (nyáron 13:07)
+  workflow_dispatch:
+    inputs:
+      datum:
+        description: "A hét vasárnapja (YYYY-MM-DD), üresen: az utolsó vasárnap"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  kepek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inter betűtípus és Playwright
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter
+          npm install --prefix scripts/heti_kepek --no-save playwright@1.49.1
+          npx --prefix scripts/heti_kepek playwright install --with-deps chromium
+      - name: Heti adatok a Google táblázatokból
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          BOT1_SHEET_ID: ${{ secrets.BOT1_SHEET_ID }}
+          BOT2_SHEET_ID: ${{ secrets.BOT2_SHEET_ID }}
+          STOCK_SHEET_ID: ${{ secrets.STOCK_SHEET_ID }}
+        run: |
+          pip install -q -r scripts/requirements.txt pytest
+          python -m pytest -q tests
+          python scripts/heti_adatok.py heti_kepek ${{ inputs.datum && format('--datum {0}', inputs.datum) || '' }}
+          echo "DATUM=$(python -c "import json;print(json.load(open('heti_kepek/adat.json'))['het_vasarnap'])")" >> "$GITHUB_ENV"
+      - name: Képek rajzolása
+        run: node scripts/heti_kepek/render.mjs heti_kepek/adat.json heti_kepek/kepek
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heti-kepek-${{ env.DATUM }}
+          path: heti_kepek/
+          retention-days: 30

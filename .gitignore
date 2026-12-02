@@ -3,3 +3,6 @@ dist/
 .astro/
 __pycache__/
 *.sa.json
+scripts/heti_kepek/node_modules/
+scripts/heti_kepek/package*.json
+/heti_kepek/
