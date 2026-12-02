@@ -1,7 +1,7 @@
 name: Heti robot-reels képek
 
 # Vasárnap délben elkészíti a heti kereskedő robot és részvényszűrő reels képeit a Google táblázatokból.
-# Az eredmény a futás "Artifacts" részében: heti-kepek-<vasárnap dátuma> (zip, 30 napig).
+# Az eredmény a futás "Artifacts" részében (heti-kepek-<dátum>, 30 napig) és a 'heti-kepek' ágon (mindig csak a legutóbbi hét).
 on:
   schedule:
     - cron: "7 11 * * 0"   # vasárnap 12:07 budapesti téli idő (nyáron 13:07)
@@ -12,7 +12,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write   # a képeket a 'heti-kepek' ágra is feltölti
 
 jobs:
   kepek:
@@ -48,3 +48,12 @@ jobs:
           name: heti-kepek-${{ env.DATUM }}
           path: heti_kepek/
           retention-days: 30
+      - name: Feltöltés a heti-kepek ágra (innen hozza a vasárnapi emlékeztető)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd heti_kepek
+          git init -q -b heti-kepek
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Heti képek $DATUM"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" heti-kepek
