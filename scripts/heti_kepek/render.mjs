@@ -62,7 +62,7 @@ const zaro = (green, red) => center(`${icon('warn', C.green, 190, 2.8)}<div clas
   <div class="b" style="font-size:44px;font-weight:600;line-height:1.35">${red}</div>`, 56) + foot;
 port('ROBOT_00_hook.png', hook('robot', 'Heti robot-jelentés', 'Csináltam egy<br>kereskedő robotot.', 'Így teljesített<br>a héten:'));
 port('ROBOT_99_zaro.png', zaro('A tőkeáttétes kereskedés nagy kockázattal jár: a veszteség is többszöröződik, akár a teljes befektetett pénzedet elveszítheted.',
-  'Ez nem befektetési tanács. A robot demószámlán kereskedik, a múltbeli eredmény nem garancia a jövőre. Tájékozódj, mielőtt bármibe pénzt teszel!'));
+  'Ez nem befektetési tanács. A múltbeli eredmény nem garancia a jövőre. Tájékozódj, mielőtt bármibe pénzt teszel!'));
 port('RESZVENY_00_hook.png', hook('screener', 'Heti részvényszűrő', 'Csináltam egy<br>részvényelemző robotot.', 'Ezeket hozta<br>a héten:'));
 port('RESZVENY_99_zaro.png', zaro('A részvények ára eshet is: a befektetett pénzed egy részét vagy akár az egészét elveszítheted.',
   'Ez nem befektetési tanács és nem vételi ajánlás. Tájékozódj, mielőtt bármit veszel!'));
