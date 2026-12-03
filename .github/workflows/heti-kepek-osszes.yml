@@ -1,0 +1,50 @@
+name: Heti képek visszamenőleg (összes hét)
+
+# Egyszeri futtatás: a robotok első élő hetétől minden hét képei, hetenként külön mappában,
+# a 'heti-kepek-osszes' ágra. Kézzel újra indítható (Run workflow).
+on:
+  push:
+    branches: [claude/project-thread-l8d398]
+    paths: [".github/workflows/heti-kepek-osszes.yml", "scripts/heti_osszes.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kepek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inter betűtípus és Playwright
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter
+          npm install --prefix scripts/heti_kepek --no-save playwright@1.49.1
+          npx --prefix scripts/heti_kepek playwright install --with-deps chromium
+      - name: Heti adatok visszamenőleg
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          BOT1_SHEET_ID: ${{ secrets.BOT1_SHEET_ID }}
+          BOT2_SHEET_ID: ${{ secrets.BOT2_SHEET_ID }}
+          STOCK_SHEET_ID: ${{ secrets.STOCK_SHEET_ID }}
+        run: |
+          pip install -q -r scripts/requirements.txt
+          python scripts/heti_osszes.py heti_kepek_osszes
+      - name: Képek hetenként
+        run: |
+          for d in heti_kepek_osszes/*/; do node scripts/heti_kepek/render.mjs "$d/adat.json" "$d" --datum-elotag; done
+      - name: Feltöltés a heti-kepek-osszes ágra
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd heti_kepek_osszes
+          git init -q -b heti-kepek-osszes
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Összes hét képei"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" heti-kepek-osszes

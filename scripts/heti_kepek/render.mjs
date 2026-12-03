@@ -52,7 +52,8 @@ const NAP = ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'];
 const nap = z => { const d = new Date(String(z).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : NAP[d.getUTCDay()]; };
 
 const jobs = [];
-const port = (file, body) => jobs.push({ file, html: `<div class="screen">${body}</div>` });
+const PREFIX = process.argv.includes('--datum-elotag') ? `${D.het_vasarnap}_` : '';
+const port = (file, body) => jobs.push({ file: PREFIX + file, html: `<div class="screen">${body}</div>` });
 
 // ---- hook + záró (állandó) ----
 const hook = (ic, lab, a, b) => center(`<div class="label" style="font-size:32px">${lab}</div>${icon(ic, C.green, 300, 2.6)}
@@ -60,12 +61,9 @@ const hook = (ic, lab, a, b) => center(`<div class="label" style="font-size:32px
 const zaro = (green, red) => center(`${icon('warn', C.green, 190, 2.8)}<div class="big g" style="font-size:72px;line-height:1.16">${green}</div>
   <div style="width:220px;height:3px;background:${C.brick};box-shadow:0 0 18px ${C.brick}"></div>
   <div class="b" style="font-size:44px;font-weight:600;line-height:1.35">${red}</div>`, 56) + foot;
-port('ROBOT_00_hook.png', hook('robot', 'Heti robot-jelentés', 'Csináltam egy<br>kereskedő robotot.', 'Így teljesített<br>a héten:'));
-port('ROBOT_99_zaro.png', zaro('A tőkeáttétes kereskedés nagy kockázattal jár: a veszteség is többszöröződik, akár a teljes befektetett pénzedet elveszítheted.',
+if (D.robotok.length) port('ROBOT_00_hook.png', hook('robot', 'Heti robot-jelentés', 'Csináltam egy<br>kereskedő robotot.', 'Így teljesített<br>a héten:'));
+if (D.robotok.length) port('ROBOT_99_zaro.png', zaro('A tőkeáttétes kereskedés nagy kockázattal jár: a veszteség is többszöröződik, akár a teljes befektetett pénzedet elveszítheted.',
   'Ez nem befektetési tanács. A múltbeli eredmény nem garancia a jövőre. Tájékozódj, mielőtt bármibe pénzt teszel!'));
-port('RESZVENY_00_hook.png', hook('screener', 'Heti részvényszűrő', 'Csináltam egy<br>részvényelemző robotot.', 'Ezeket hozta<br>a héten:'));
-port('RESZVENY_99_zaro.png', zaro('A részvények ára eshet is: a befektetett pénzed egy részét vagy akár az egészét elveszítheted.',
-  'Ez nem befektetési tanács és nem vételi ajánlás. Tájékozódj, mielőtt bármit veszel!'));
 
 // ---- robot képek ----
 const head = (lab, title) => `<div class="head"><div class="label">${esc(lab)}</div><div class="big c" style="font-size:76px;margin-top:18px">${title}</div><div class="sub" style="margin-top:10px">${esc(D.idoszak)}</div></div>`;
@@ -106,6 +104,10 @@ D.robotok.forEach((r, idx) => {
 // ---- részvény képek ----
 const R = D.reszveny;
 if (R) {
+port('RESZVENY_00_hook.png', hook('screener', 'Heti részvényszűrő', 'Csináltam egy<br>részvényelemző robotot.', 'Ezeket hozta<br>a héten:'));
+port('RESZVENY_99_zaro.png', zaro('A részvények ára eshet is: a befektetett pénzed egy részét vagy akár az egészét elveszítheted.',
+  'Ez nem befektetési tanács és nem vételi ajánlás. Tájékozódj, mielőtt bármit veszel!'));
+
   const sh = t => head('Pénzlab részvényszűrő', t);
   const badge = (t, c) => `<span style="border:2px solid ${c};color:${c};border-radius:999px;padding:4px 16px;font-size:24px;font-weight:700;letter-spacing:.06em;vertical-align:middle;box-shadow:0 0 14px ${c}55">${t}</span>`;
   const col = (title, c, items) => `<div class="card ${c === 'b' ? 'br' : ''}" style="flex:1;padding:44px 30px;text-align:center"><div class="big ${c}" style="font-size:44px">${title}</div><div style="margin-top:34px;display:flex;flex-direction:column;gap:22px">${(items.length ? items.slice(0, 6) : ['–']).map(i => `<div class="big c" style="font-size:52px">${esc(i)}</div>`).join('')}${items.length > 6 ? `<div class="sub">+${items.length - 6}</div>` : ''}</div></div>`;
