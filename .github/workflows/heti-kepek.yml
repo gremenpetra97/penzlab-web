@@ -27,7 +27,7 @@ jobs:
           node-version: 22
       - name: Inter betűtípus és Playwright
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
           npm install --prefix scripts/heti_kepek --no-save playwright@1.49.1
           npx --prefix scripts/heti_kepek playwright install --with-deps chromium
       - name: Heti adatok a Google táblázatokból

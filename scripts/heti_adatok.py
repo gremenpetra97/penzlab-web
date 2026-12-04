@@ -47,7 +47,8 @@ def bot_week(recs, c, mon: date, sun: date):
             before = bal
         elif z < hi:
             irany = c.get("value_maps", {}).get("irany", {}).get(r.get("irany", ""), r.get("irany", ""))
-            trades.append({"zaras": z, "instrumentum": r.get("piac", ""), "irany": irany,
+            trades.append({"zaras": z, "nyitas": r.get("nyitas_ido", ""), "instrumentum": r.get("piac", ""),
+                           "irany": irany, "belepo": f.to_num(r.get("belepo")), "kilepo": f.to_num(r.get("kilepo")),
                            "eredmeny": round(pnl, 2), "egyenleg": round(bal, 2)})
             curve.append(round(bal, 2))
     end = curve[-1] if curve else before
@@ -95,9 +96,18 @@ def stock_week(sh, sid, c=None):
                         "cimke": t.get("label", ""), "szoveg": t["analysis"],
                         "pont": next((r["Pénzlab-pontszám"] for r in rows if r.get("Ticker") == t.get("Ticker")), "")}
             break
+    short = lambda r: {"ticker": r.get("Ticker", ""), "ceg": r.get("Cég", ""), "pont": r.get("Pénzlab-pontszám", ""),
+                       "statusz": r.get("Státusz", ""), "hetek": r.get("Hetek a listán", ""), "szektor": r.get("Szektor", "")}
+    # a hét főszereplője: az MI-kiemelés cége, különben a legjobb pontszámú új belépő, különben a lista első helyezettje
+    fo_row = None
+    if kiemeles:
+        fo_row = next((r for r in rows if r.get("Ticker") == kiemeles["ticker"]), None)
+    if fo_row is None:
+        ujak = [r for r in rows if r.get("Státusz", "").strip().lower() == "új"]
+        fo_row = max(ujak, key=pont) if ujak else (top5[0] if top5 else None)
+    fo = dict(short(fo_row), mi=(kiemeles or {}).get("szoveg", "") if kiemeles and fo_row and kiemeles["ticker"] == fo_row.get("Ticker") else "") if fo_row else None
     return {
-        "top5": [{"ticker": r.get("Ticker", ""), "ceg": r.get("Cég", ""), "pont": r.get("Pénzlab-pontszám", ""),
-                  "statusz": r.get("Státusz", "")} for r in top5],
+        "top5": [short(r) for r in top5], "fo": fo,
         "uj": status("új"), "visszatert": status("visszatért"), "kiesett": [k for k in kiesett if k],
         "kiemeles": kiemeles,
     }

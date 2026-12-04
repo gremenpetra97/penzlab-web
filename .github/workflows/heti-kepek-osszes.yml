@@ -5,7 +5,7 @@ name: Heti képek visszamenőleg (összes hét)
 on:
   push:
     branches: [claude/project-thread-l8d398]
-    paths: [".github/workflows/heti-kepek-osszes.yml", "scripts/heti_osszes.py"]
+    paths: [".github/workflows/heti-kepek-osszes.yml", "scripts/heti_osszes.py", "scripts/heti_kepek/render.mjs", "scripts/heti_adatok.py"]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
           node-version: 22
       - name: Inter betűtípus és Playwright
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
           npm install --prefix scripts/heti_kepek --no-save playwright@1.49.1
           npx --prefix scripts/heti_kepek playwright install --with-deps chromium
       - name: Heti adatok visszamenőleg
