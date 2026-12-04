@@ -1,0 +1,88 @@
+{
+  "het_vasarnap": "2026-11-22",
+  "idoszak": "nov. 16. – nov. 22.",
+  "robotok": [
+    {
+      "nev": "Kereskedő robot 2",
+      "indulo": 10000.0,
+      "het_eleji": 10269.72,
+      "het_vegi": 12647.13,
+      "heti_usd": 2377.41,
+      "heti_pct": 23.15,
+      "indulas_ota_pct": 26.47,
+      "kotesek": [
+        {
+          "zaras": "2026-11-17 15:30:00",
+          "nyitas": "2026-11-16 10:00:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3855.51,
+          "kilepo": 3890.03,
+          "eredmeny": -178.5,
+          "egyenleg": 10091.22
+        },
+        {
+          "zaras": "2026-11-19 03:00:00",
+          "nyitas": "2026-11-18 06:30:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3779.39,
+          "kilepo": 3699.74,
+          "eredmeny": 506.45,
+          "egyenleg": 10597.67
+        },
+        {
+          "zaras": "2026-11-19 15:15:00",
+          "nyitas": "2026-11-18 07:00:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3777.81,
+          "kilepo": 3691.09,
+          "eredmeny": 505.68,
+          "egyenleg": 11103.35
+        },
+        {
+          "zaras": "2026-11-19 15:30:00",
+          "nyitas": "2026-11-19 07:45:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3732.85,
+          "kilepo": 3685.61,
+          "eredmeny": 530.71,
+          "egyenleg": 11634.06
+        },
+        {
+          "zaras": "2026-11-19 19:45:00",
+          "nyitas": "2026-11-18 07:15:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3773.35,
+          "kilepo": 3666.54,
+          "eredmeny": 506.45,
+          "egyenleg": 12140.51
+        },
+        {
+          "zaras": "2026-11-19 21:15:00",
+          "nyitas": "2026-11-18 11:15:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3763.03,
+          "kilepo": 3657.01,
+          "eredmeny": 506.62,
+          "egyenleg": 12647.13
+        }
+      ],
+      "nyero": 5,
+      "gorbe": [
+        10269.72,
+        10091.22,
+        10597.67,
+        11103.35,
+        11634.06,
+        12140.51,
+        12647.13
+      ]
+    }
+  ],
+  "reszveny": null
+}

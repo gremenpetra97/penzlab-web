@@ -1,0 +1,120 @@
+{
+  "het_vasarnap": "2026-11-29",
+  "idoszak": "nov. 23. – nov. 29.",
+  "robotok": [
+    {
+      "nev": "Kereskedő robot 2",
+      "indulo": 10000.0,
+      "het_eleji": 12647.13,
+      "het_vegi": 12093.75,
+      "heti_usd": -553.38,
+      "heti_pct": -4.38,
+      "indulas_ota_pct": 20.94,
+      "kotesek": [
+        {
+          "zaras": "2026-11-24 14:00:00",
+          "nyitas": "2026-11-23 14:00:00",
+          "instrumentum": "DAX 40",
+          "irany": "Long",
+          "belepo": 25171.5,
+          "kilepo": 25061.1,
+          "eredmeny": -125.48,
+          "egyenleg": 12521.65
+        },
+        {
+          "zaras": "2026-11-25 20:15:00",
+          "nyitas": "2026-11-25 06:30:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3523.78,
+          "kilepo": 3574.67,
+          "eredmeny": -214.29,
+          "egyenleg": 12307.36
+        },
+        {
+          "zaras": "2026-11-25 20:15:00",
+          "nyitas": "2026-11-25 07:00:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3512.82,
+          "kilepo": 3580.15,
+          "eredmeny": -213.61,
+          "egyenleg": 12093.75
+        }
+      ],
+      "nyero": 0,
+      "gorbe": [
+        12647.13,
+        12521.65,
+        12307.36,
+        12093.75
+      ]
+    }
+  ],
+  "reszveny": {
+    "top5": [
+      {
+        "ticker": "VOXR",
+        "ceg": "Vox Royalty Corp.",
+        "pont": "7/7",
+        "statusz": "Visszatért",
+        "hetek": "1",
+        "szektor": "Basic Materials"
+      },
+      {
+        "ticker": "NRDS",
+        "ceg": "NerdWallet, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "5",
+        "szektor": "Communication Services"
+      },
+      {
+        "ticker": "RELY",
+        "ceg": "Remitly Global, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "5",
+        "szektor": "Technology"
+      },
+      {
+        "ticker": "BZ",
+        "ceg": "KANZHUN LIMITED - American Depo",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "5",
+        "szektor": "Communication Services"
+      },
+      {
+        "ticker": "KRT",
+        "ceg": "Karat Packaging Inc.",
+        "pont": "7/7",
+        "statusz": "Friss",
+        "hetek": "4",
+        "szektor": "Consumer Cyclical"
+      }
+    ],
+    "fo": {
+      "ticker": "TBLA",
+      "ceg": "Taboola.com Ltd.",
+      "pont": "5/7",
+      "statusz": "Új",
+      "hetek": "1",
+      "szektor": "Communication Services",
+      "mi": ""
+    },
+    "uj": [
+      "TBLA",
+      "VAL",
+      "VINP",
+      "RERE",
+      "DLO"
+    ],
+    "visszatert": [
+      "VOXR",
+      "CRCT"
+    ],
+    "kiesett": [],
+    "kiemeles": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "het_vasarnap": "2026-11-15",
+  "idoszak": "nov. 9. – nov. 15.",
+  "robotok": [
+    {
+      "nev": "Kereskedő robot 2",
+      "indulo": 10000.0,
+      "het_eleji": 10000.0,
+      "het_vegi": 10269.72,
+      "heti_usd": 269.72,
+      "heti_pct": 2.7,
+      "indulas_ota_pct": 2.7,
+      "kotesek": [
+        {
+          "zaras": "2026-11-13 21:00:00",
+          "nyitas": "2026-11-13 14:45:00",
+          "instrumentum": "Nasdaq 100",
+          "irany": "Short",
+          "belepo": 28196.0,
+          "kilepo": 28038.25,
+          "eredmeny": 269.72,
+          "egyenleg": 10269.72
+        }
+      ],
+      "nyero": 1,
+      "gorbe": [
+        10000.0,
+        10269.72
+      ]
+    }
+  ],
+  "reszveny": null
+}
