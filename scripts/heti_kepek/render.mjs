@@ -52,24 +52,20 @@ const NAP = ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'];
 const nap = z => { const d = new Date(String(z).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : NAP[d.getUTCDay()]; };
 
 const jobs = [];
-const port = (file, body) => jobs.push({ file, html: `<div class="screen">${body}</div>` });
+const PREFIX = process.argv.includes('--datum-elotag') ? `${D.het_vasarnap}_` : '';
+const port = (file, body) => jobs.push({ file: PREFIX + file, html: `<div class="screen">${body}</div>` });
 
-// ---- hook + záró (állandó) ----
-const hook = (ic, lab, a, b) => center(`<div class="label" style="font-size:32px">${lab}</div>${icon(ic, C.green, 300, 2.6)}
-  <div class="big g" style="font-size:92px;line-height:1.08">${a}</div><div class="big g" style="font-size:118px;line-height:1.02">${b}</div>`) + foot;
+// ---- közös elemek ----
 const zaro = (green, red) => center(`${icon('warn', C.green, 190, 2.8)}<div class="big g" style="font-size:72px;line-height:1.16">${green}</div>
   <div style="width:220px;height:3px;background:${C.brick};box-shadow:0 0 18px ${C.brick}"></div>
   <div class="b" style="font-size:44px;font-weight:600;line-height:1.35">${red}</div>`, 56) + foot;
-port('ROBOT_00_hook.png', hook('robot', 'Heti robot-jelentés', 'Csináltam egy<br>kereskedő robotot.', 'Így teljesített<br>a héten:'));
-port('ROBOT_99_zaro.png', zaro('A tőkeáttétes kereskedés nagy kockázattal jár: a veszteség is többszöröződik, akár a teljes befektetett pénzedet elveszítheted.',
-  'Ez nem befektetési tanács. A múltbeli eredmény nem garancia a jövőre. Tájékozódj, mielőtt bármibe pénzt teszel!'));
-port('RESZVENY_00_hook.png', hook('screener', 'Heti részvényszűrő', 'Csináltam egy<br>részvényelemző robotot.', 'Ezeket hozta<br>a héten:'));
-port('RESZVENY_99_zaro.png', zaro('A részvények ára eshet is: a befektetett pénzed egy részét vagy akár az egészét elveszítheted.',
-  'Ez nem befektetési tanács és nem vételi ajánlás. Tájékozódj, mielőtt bármit veszel!'));
-
-// ---- robot képek ----
 const head = (lab, title) => `<div class="head"><div class="label">${esc(lab)}</div><div class="big c" style="font-size:76px;margin-top:18px">${title}</div><div class="sub" style="margin-top:10px">${esc(D.idoszak)}</div></div>`;
 const tile = (lab, val, c, sub = '') => `<div class="card ${c === 'b' ? 'br' : ''}" style="padding:44px 24px;text-align:center"><div class="sub" style="font-size:32px">${lab}</div><div class="big ${c}" style="font-size:${val.length > 7 ? 80 : 96}px;line-height:1.1;margin-top:10px;white-space:nowrap">${val}</div>${sub ? `<div class="sub" style="font-size:28px;margin-top:6px">${sub}</div>` : ''}</div>`;
+const NAPNEV = ['vasárnap', 'hétfőn', 'kedden', 'szerdán', 'csütörtökön', 'pénteken', 'szombaton'];
+const napnev = z => { const d = new Date(String(z).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : NAPNEV[d.getUTCDay()]; };
+const ora = z => (String(z).match(/\d{2}:\d{2}/) || [''])[0];
+const ar = n => n == null ? '' : (Math.abs(n) >= 100 ? n.toFixed(1) : n.toFixed(n < 10 ? 4 : 2)).replace('.', ',');
+export const counterJobs = []; // {file, frames:[html]}
 
 export function curve(w, h, pts, line = C.green) {
   const ys = pts.length > 1 ? pts : [pts[0] ?? 0, pts[0] ?? 0];
@@ -87,55 +83,144 @@ export function curve(w, h, pts, line = C.green) {
    ${ys.length <= 40 ? ys.map((v, i) => i ? `<circle cx="${x(i)}" cy="${y(v)}" r="10" fill="${C.bg}" stroke="${v >= ys[i - 1] ? C.green : C.brick}" stroke-width="5"/>` : '').join('') : ''}</svg>`;
 }
 
+// ================= KERESKEDŐ ROBOT =================
+if (D.robotok.length) {
+  port('ROBOT_98_tippjatek.png', center(`<div class="label" style="font-size:32px">Tippjáték</div>
+    <div class="big g" style="font-size:96px;line-height:1.08">Szerinted jövő héten nyer vagy veszít?</div>
+    <div style="display:flex;gap:40px;margin-top:20px">
+     <div class="card" style="padding:40px 60px"><div class="big g" style="font-size:90px">↑ NYER</div></div>
+     <div class="card br" style="padding:40px 60px"><div class="big b" style="font-size:90px">↓ VESZÍT</div></div></div>
+    <div class="sub" style="font-size:42px;line-height:1.4">Írd meg kommentben!<br>A választ a jövő heti videó elején mutatom.</div>`) + foot);
+  port('ROBOT_99_zaro.png', zaro('A tőkeáttétes kereskedés nagy kockázattal jár: a veszteség is többszöröződik, akár a teljes befektetett pénzedet elveszítheted.',
+    'Ez nem befektetési tanács. A múltbeli eredmény nem garancia a jövőre. Tájékozódj, mielőtt bármibe pénzt teszel!'));
+}
+
 D.robotok.forEach((r, idx) => {
-  const n = (String(r.nev).match(/\d+/) || [idx + 1])[0], pre = `ROBOT${n}`, k = r.kotesek;
-  port(`${pre}_01_osszesito.png`, head(r.nev, 'A hét számokban') + `<div style="position:absolute;left:70px;right:70px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:40px">
-    ${tile('Lezárt kötés', String(k.length), 'c')}${tile('Nyerő kötés', `${r.nyero}/${k.length}`, k.length ? 'g' : 's')}
-    ${tile('Heti eredmény', pct(r.heti_pct), cls(r.heti_pct), susd(r.heti_usd))}${tile('Számlaérték', usd(r.het_vegi), 'c', `indulás: ${usd(r.indulo)}`)}</div>
-    <div style="position:absolute;left:0;right:0;top:1250px;text-align:center" class="sub">Indulás óta: <span class="big ${cls(r.indulas_ota_pct)}" style="font-size:44px">${pct(r.indulas_ota_pct)}</span></div>`);
+  const n = (String(r.nev).match(/\d+/) || [idx + 1])[0], pre = `ROBOT${n}`, k = r.kotesek, zero = !k.length, neg = r.heti_usd < 0;
+  // 00: az eredmény a hook
+  port(`${pre}_00_hook.png`, center(`<div><div class="label" style="font-size:30px">${esc(r.nev)}</div><div class="sub" style="margin-top:10px">${esc(D.idoszak)}</div></div>
+    <div class="big g" style="font-size:66px;line-height:1.12">Csináltam egy kereskedő robotot.<br>A heti eredménye:</div>
+    <div class="big ${zero ? 's' : cls(r.heti_pct)}" style="font-size:${zero ? 170 : 230}px;line-height:1">${zero ? '0 kötés' : pct(r.heti_pct)}</div>
+    <div class="big g" style="font-size:76px;line-height:1.1">${zero ? 'Miért nem kereskedett?' : neg ? 'Ez a robot rossz hete.<br>Miért veszített?' : 'egy hét alatt.<br>Vagy mégsem?'}</div>`, 46) + foot);
+  // 01: kötéslista
   const shown = k.slice(-8), more = k.length - shown.length;
-  port(`${pre}_02_kotesek.png`, head(r.nev, 'A heti kötések') + (k.length ? `<div class="card" style="position:absolute;left:60px;right:60px;top:560px;padding:20px 40px">
+  port(`${pre}_01_kotesek.png`, head(r.nev, 'A heti kötések') + (k.length ? `<div class="card" style="position:absolute;left:60px;right:60px;top:560px;padding:20px 40px">
     ${shown.map((t, i) => `<div style="display:grid;grid-template-columns:90px 1fr 120px 200px;align-items:center;padding:24px 0;${i ? 'border-top:1px solid rgba(201,162,138,.18)' : ''};font-size:38px">
      <div class="s" style="font-weight:700">${nap(t.zaras)}</div><div class="c" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.instrumentum)}</div><div class="s">${esc(t.irany)}</div><div class="big ${cls(t.eredmeny)}" style="text-align:right;font-size:44px">${susd(t.eredmeny)}</div></div>`).join('')}
     ${more > 0 ? `<div class="sub" style="text-align:center;padding:18px 0 6px">+ ${more} korábbi kötés a héten</div>` : ''}</div>`
-    : center(`<div class="big s" style="font-size:64px">Ezen a héten nem zárt kötést.</div><div class="sub" style="font-size:38px">A robot akkor lép, ha a szabályai szerint jó a helyzet.</div>`)));
-  port(`${pre}_03_szamlaertek_gorbe.png`, head(r.nev, 'Számlaérték a héten') + `<div style="position:absolute;left:40px;top:560px">${curve(1000, 760, r.gorbe, r.heti_usd < 0 ? C.brick : C.green)}</div>
+    : center(`<div class="big s" style="font-size:64px">Ezen a héten nem zárt kötést.</div><div class="sub" style="font-size:38px">A robot akkor lép, ha a szabályai szerint jó a helyzet. A kimaradás is döntés.</div>`)));
+  // 02: a hét kötése sztoriként (a legnagyobb hatású kötés): belépés és kilépés pontja
+  if (!zero) {
+    const t = k.reduce((a, b) => Math.abs(b.eredmeny) > Math.abs(a.eredmeny) ? b : a);
+    const long = String(t.irany).toLowerCase() === 'long', win = t.eredmeny > 0;
+    const e = t.belepo, x = t.kilepo, hasP = e != null && x != null;
+    const W = 960, H = 640, x1 = 250, x2 = W - 250;
+    const up = hasP ? x > e : (long ? win : !win);
+    const y1 = up ? H - 170 : 170, y2 = up ? 170 : H - 170, col = win ? C.green : C.brick;
+    const inLab = long ? 'VÉTEL' : 'ELADÁS (short)', outLab = long ? 'ELADÁS' : 'VISSZAVÉTEL';
+    const same = String(t.nyitas || t.zaras).slice(0, 10) === String(t.zaras).slice(0, 10);
+    const story = `${napnev(t.nyitas || t.zaras)} ${long ? 'vett' : 'eladott (short)'}, ${same ? 'és még aznap' : napnev(t.zaras)} ${win ? 'nyereséggel zárta.' : 'veszteséggel zárta.'}`;
+    port(`${pre}_02_a_het_kotese.png`, head(r.nev, 'A hét kötése') + `
+     <div style="position:absolute;left:0;right:0;top:440px;text-align:center"><span class="big c" style="font-size:54px">${esc(t.instrumentum)}</span> <span class="sub" style="font-size:40px">· ${esc(t.irany)}</span></div>
+     <div class="card ${win ? '' : 'br'}" style="position:absolute;left:60px;top:560px;padding:0"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" style="filter:drop-shadow(0 0 8px ${col})"/>
+      <circle cx="${x1}" cy="${y1}" r="24" fill="${C.sand}"/><circle cx="${x2}" cy="${y2}" r="24" fill="${col}" style="filter:drop-shadow(0 0 14px ${col})"/>
+      <text x="${x1}" y="${y1 + (up ? 80 : -50)}" text-anchor="middle" fill="${C.sand}" font-size="34" font-weight="800" font-family="Inter">${inLab}</text>
+      <text x="${x1}" y="${y1 + (up ? 124 : -94)}" text-anchor="middle" fill="${C.cream}" font-size="28" font-family="Inter">${napnev(t.nyitas || t.zaras)} ${ora(t.nyitas)}${hasP ? ' · ' + ar(e) : ''}</text>
+      <text x="${x2}" y="${y2 + (up ? -50 : 80)}" text-anchor="middle" fill="${col}" font-size="34" font-weight="800" font-family="Inter">${outLab}</text>
+      <text x="${x2}" y="${y2 + (up ? -94 : 124)}" text-anchor="middle" fill="${C.cream}" font-size="28" font-family="Inter">${napnev(t.zaras)} ${ora(t.zaras)}${hasP ? ' · ' + ar(x) : ''}</text>
+     </svg></div>
+     <div style="position:absolute;left:70px;right:70px;top:1260px;text-align:center"><div class="big ${cls(t.eredmeny)}" style="font-size:110px">${susd(t.eredmeny)}</div>
+      <div class="c" style="font-size:40px;line-height:1.4;margin-top:12px">${story}</div>
+      <div class="sub" style="font-size:24px;margin-top:14px">A két pont a belépés és a kilépés; a vonal csak összeköti őket.</div></div>`);
+  }
+  // 03: összesítő
+  port(`${pre}_03_osszesito.png`, head(r.nev, 'A hét számokban') + `<div style="position:absolute;left:70px;right:70px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:40px">
+    ${tile('Lezárt kötés', String(k.length), 'c')}${tile('Nyerő kötés', `${r.nyero}/${k.length}`, k.length ? 'g' : 's')}
+    ${tile('Heti eredmény', pct(r.heti_pct), cls(r.heti_pct), susd(r.heti_usd))}${tile('Számlaérték', usd(r.het_vegi), 'c', `indulás: ${usd(r.indulo)}`)}</div>
+    <div style="position:absolute;left:0;right:0;top:1250px;text-align:center" class="sub">Indulás óta: <span class="big ${cls(r.indulas_ota_pct)}" style="font-size:44px">${pct(r.indulas_ota_pct)}</span></div>`);
+  // 04: számlaérték-görbe
+  port(`${pre}_04_szamlaertek_gorbe.png`, head(r.nev, 'Számlaérték a héten') + `<div style="position:absolute;left:40px;top:560px">${curve(1000, 760, r.gorbe, neg ? C.brick : C.green)}</div>
     <div style="position:absolute;left:0;right:0;top:1360px;text-align:center"><span class="big ${cls(r.heti_usd)}" style="font-size:90px">${usd(r.het_vegi)}</span><span class="sub" style="font-size:38px">${NB}a hét végén</span></div>`);
+  // 05: pörgő számláló 10 000 $-ról (videó, ha van ffmpeg); 05_szamlalo.png = a végállapot
+  const tot = r.het_vegi - r.indulo, frames = [];
+  const cnt = (v, done) => `<div class="screen">${center(`<div class="label" style="font-size:32px">${esc(r.nev)}</div>
+    <div class="sub" style="font-size:40px">Indulás: ${usd(r.indulo)}</div>
+    <div class="big ${cls(tot)}" style="font-size:190px;line-height:1;font-variant-numeric:tabular-nums">${usd(v)}</div>
+    <div class="big ${cls(r.indulas_ota_pct)}" style="font-size:70px;opacity:${done ? 1 : 0}">${pct(r.indulas_ota_pct)} az indulás óta</div>`)}${foot}</div>`;
+  const N = 48; for (let i = 0; i <= N; i++) { const q = 1 - Math.pow(1 - i / N, 3); frames.push(cnt(r.indulo + tot * q, i === N)); }
+  for (let i = 0; i < 24; i++) frames.push(cnt(r.het_vegi, true));
+  jobs.push({ file: PREFIX + `${pre}_05_szamlalo.png`, html: cnt(r.het_vegi, true) });
+  counterJobs.push({ file: PREFIX + `${pre}_05_szamlalo.mp4`, frames });
 });
 
-// ---- részvény képek ----
+// ================= RÉSZVÉNYSZŰRŐ =================
 const R = D.reszveny;
+const FOGALMAK = [
+  ['P/E', 'árfolyam / nyereség', 'Megmutatja, hány évnyi mostani nyereséget fizetsz ki egy részvényért.'],
+  ['D/E', 'adósság / saját tőke', 'Megmutatja, mennyi hitelből működik a cég a saját pénzéhez képest.'],
+  ['EPS', 'egy részvényre jutó nyereség', 'A cég éves nyeresége elosztva a részvények számával.'],
+  ['Osztalék', 'a nyereség kifizetett része', 'Amit a cég a profitjából készpénzben kifizet a részvényeseknek.'],
+  ['Piaci kapitalizáció', 'a cég tőzsdei értéke', 'Árfolyam × részvények száma: ennyit ér a cég a tőzsdén.'],
+  ['ROE', 'sajáttőke-arányos megtérülés', 'Mennyi nyereséget termel a cég a tulajdonosai pénzéből.'],
+  ['Volatilitás', 'árfolyam-ingadozás', 'Mennyire ugrál az árfolyam. Minél nagyobb, annál nagyobb a kockázat.'],
+  ['Diverzifikáció', 'a kockázat szétosztása', 'Ne tegyél mindent egy cégbe: ha egy elesik, a többi megtart.'],
+];
+const isoWeek = s => { const d = new Date(s + 'T12:00:00Z'); const t = new Date(Date.UTC(d.getUTCFullYear(), 0, 4)); return 1 + Math.round(((d - t) / 864e5 - 3 + ((t.getUTCDay() + 6) % 7)) / 7); };
 if (R) {
-  const sh = t => head('Pénzlab részvényszűrő', t);
+  const fo = R.fo || (R.top5 || [])[0];
+  if (fo) {
+    port('RESZVENY_00_hook.png', center(`<div><div class="label" style="font-size:30px">Pénzlab részvényszűrő</div><div class="sub" style="margin-top:10px">${esc(D.idoszak)}</div></div>
+      <div class="big g" style="font-size:62px;line-height:1.12">Csináltam egy részvényelemző robotot.<br>A hét cége:</div>
+      <div class="big c" style="font-size:180px;line-height:1">${esc(fo.ticker)}</div><div class="sub" style="font-size:40px;margin-top:-20px">${esc(fo.ceg)}</div>
+      <div class="big g" style="font-size:80px;line-height:1.1">${esc(fo.pont)} pontot kapott.<br>Ismered?</div>`, 44) + foot);
+    const st = (fo.statusz || '').toLowerCase();
+    let mi = String(fo.mi || '').replace(/\s+/g, ' ').trim();
+    if (mi.length > 300) { const c = mi.slice(0, 300), d = c.lastIndexOf('. '); mi = d > 140 ? c.slice(0, d + 1) : c.replace(/\s\S*$/, '') + '…'; }
+    port('RESZVENY_01_a_het_ceg.png', head('Pénzlab részvényszűrő', 'A hét cége') + `<div class="card" style="position:absolute;left:60px;right:60px;top:560px;padding:56px 52px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px"><div style="min-width:0"><div class="big c" style="font-size:90px">${esc(fo.ticker)}</div><div class="sub">${esc(fo.ceg)}</div></div>
+       <div style="text-align:right"><div class="big g" style="font-size:96px">${esc(fo.pont)}</div><div class="sub" style="font-size:24px">Pénzlab-pontszám</div></div></div>
+      <div style="height:2px;background:rgba(159,196,138,.3);margin:40px 0"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:36px">
+       <div><div class="sub" style="font-size:26px">Szektor</div><div class="c" style="font-weight:700">${esc(fo.szektor || '–')}</div></div>
+       <div><div class="sub" style="font-size:26px">A listán</div><div class="c" style="font-weight:700">${st === 'új' ? 'új belépő' : st === 'visszatért' ? 'visszatért' : esc(fo.hetek || '?') + '. hete'}</div></div></div>
+      ${mi ? `<div class="label" style="font-size:24px;margin-top:40px">MI-elemzés röviden</div><div class="c" style="font-size:34px;line-height:1.45;margin-top:18px">${esc(mi)}</div>` : ''}</div>
+      <div style="position:absolute;left:0;right:0;bottom:430px;text-align:center" class="b"><span style="font-size:34px;font-weight:600">Nem vételi ajánlás.</span></div>`);
+  }
+  const col = (title, c, arrow, items) => `<div class="card ${c === 'b' ? 'br' : ''}" style="flex:1;padding:44px 30px;text-align:center"><div class="big ${c}" style="font-size:44px">${title}</div><div style="margin-top:34px;display:flex;flex-direction:column;gap:22px">${(items.length ? items.slice(0, 6) : [null]).map(i => i ? `<div class="big c" style="font-size:52px"><span class="${c}">${arrow}</span> ${esc(i)}</div>` : '<div class="big s" style="font-size:52px">–</div>').join('')}${items.length > 6 ? `<div class="sub">+${items.length - 6}</div>` : ''}</div></div>`;
+  port('RESZVENY_02_mozgasok.png', head('Pénzlab részvényszűrő', 'Ki jött fel, ki esett ki?') + `<div style="position:absolute;left:60px;right:60px;top:560px;display:flex;gap:36px">${col('Feljött', 'g', '↑', R.uj)}${col('Kiesett', 'b', '↓', R.kiesett)}</div>
+    ${R.visszatert.length ? `<div class="card sd" style="position:absolute;left:60px;right:60px;top:1330px;padding:36px;text-align:center"><div class="sub" style="font-size:34px">↗ Visszatért</div><div class="big s" style="font-size:52px;margin-top:10px">${R.visszatert.slice(0, 4).map(esc).join(' · ')}</div></div>` : ''}`);
   const badge = (t, c) => `<span style="border:2px solid ${c};color:${c};border-radius:999px;padding:4px 16px;font-size:24px;font-weight:700;letter-spacing:.06em;vertical-align:middle;box-shadow:0 0 14px ${c}55">${t}</span>`;
-  const col = (title, c, items) => `<div class="card ${c === 'b' ? 'br' : ''}" style="flex:1;padding:44px 30px;text-align:center"><div class="big ${c}" style="font-size:44px">${title}</div><div style="margin-top:34px;display:flex;flex-direction:column;gap:22px">${(items.length ? items.slice(0, 6) : ['–']).map(i => `<div class="big c" style="font-size:52px">${esc(i)}</div>`).join('')}${items.length > 6 ? `<div class="sub">+${items.length - 6}</div>` : ''}</div></div>`;
-  port('RESZVENY_01_mozgasok.png', sh('Mi változott a héten?') + `<div style="position:absolute;left:60px;right:60px;top:560px;display:flex;gap:36px">${col('Új a listán', 'g', R.uj)}${col('Kiesett', 'b', R.kiesett)}</div>
-    ${R.visszatert.length ? `<div class="card sd" style="position:absolute;left:60px;right:60px;top:1330px;padding:36px;text-align:center"><div class="sub" style="font-size:34px">Visszatért</div><div class="big s" style="font-size:52px;margin-top:10px">${R.visszatert.slice(0, 4).map(esc).join(' · ')}</div></div>` : ''}`);
-  port('RESZVENY_02_top5.png', sh('A heti top 5') + `<div class="card" style="position:absolute;left:60px;right:60px;top:560px;padding:16px 40px">
-    ${R.top5.map((t, i) => { const s = (t.statusz || '').toLowerCase(); const b = s === 'új' ? badge('ÚJ', C.green) : s === 'visszatért' ? badge('VISSZATÉRT', C.sand) : '';
+  port('RESZVENY_03_top5.png', head('Pénzlab részvényszűrő', 'A heti top 5') + `<div class="card" style="position:absolute;left:60px;right:60px;top:560px;padding:16px 40px">
+    ${R.top5.map((t, i) => { const s = (t.statusz || '').toLowerCase(); const b = s === 'új' ? badge('↑ ÚJ', C.green) : s === 'visszatért' ? badge('↗ VISSZATÉRT', C.sand) : '';
       return `<div style="display:grid;grid-template-columns:70px 1fr 170px;align-items:center;padding:30px 0;${i ? 'border-top:1px solid rgba(201,162,138,.18)' : ''}">
       <div class="big s" style="font-size:52px">${i + 1}.</div><div style="min-width:0"><div class="big c" style="font-size:48px">${esc(t.ticker)} ${b}</div><div class="sub" style="font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.ceg)}</div></div>
       <div style="text-align:right"><div class="big g" style="font-size:58px">${esc(t.pont)}</div><div class="sub" style="font-size:22px">Pénzlab-pontszám</div></div></div>`; }).join('')}</div>`);
-  const k = R.kiemeles;
-  if (k) {
-    let txt = String(k.szoveg).replace(/\s+/g, ' ').trim();
-    if (txt.length > 330) { const cut = txt.slice(0, 330); const dot = cut.lastIndexOf('. '); txt = (dot > 150 ? cut.slice(0, dot + 1) : cut.replace(/\s\S*$/, '') + '…'); }
-    port('RESZVENY_03_mi_elemzes.png', sh(esc(k.cimke || 'A hét kiemeltje')) + `<div class="card" style="position:absolute;left:60px;right:60px;top:560px;padding:56px 52px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px"><div style="min-width:0"><div class="big c" style="font-size:80px">${esc(k.ticker)}</div><div class="sub">${esc(k.ceg)}</div></div>${k.pont ? `<div style="text-align:right"><div class="big g" style="font-size:90px">${esc(k.pont)}</div><div class="sub" style="font-size:24px">Pénzlab-pontszám</div></div>` : ''}</div>
-      <div style="height:2px;background:rgba(159,196,138,.3);margin:40px 0"></div><div class="label" style="font-size:26px">MI-elemzés röviden</div>
-      <div class="c" style="font-size:38px;line-height:1.45;margin-top:24px">${esc(txt)}</div></div>
-      <div style="position:absolute;left:0;right:0;bottom:430px;text-align:center" class="b"><span style="font-size:34px;font-weight:600">Nem vételi ajánlás.</span></div>`);
-  }
+  const [fn, fs2, fd] = FOGALMAK[isoWeek(D.het_vasarnap) % FOGALMAK.length];
+  port('RESZVENY_04_a_het_fogalma.png', center(`<div class="label" style="font-size:32px">A hét fogalma · 5 másodpercben</div>
+    <div class="big g" style="font-size:150px;line-height:1">${fn}</div><div class="sub" style="font-size:44px">${fs2}</div>
+    <div class="card" style="padding:50px 56px"><div class="c" style="font-size:52px;line-height:1.35;font-weight:600">${fd}</div></div>`) + foot);
+  port('RESZVENY_99_zaro.png', zaro('A részvények ára eshet is: a befektetett pénzed egy részét vagy akár az egészét elveszítheted.',
+    'Ez nem befektetési tanács és nem vételi ajánlás. Tájékozódj, mielőtt bármit veszel!'));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
-  for (const j of jobs) {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${j.html}</body></html>`, { waitUntil: 'load' });
-    await page.screenshot({ path: path.join(OUT, j.file) }); await page.close();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const shot = async (html, file) => {
+    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${html}</body></html>`, { waitUntil: 'load' });
+    await page.screenshot({ path: file });
+  };
+  for (const j of jobs) await shot(j.html, path.join(OUT, j.file));
+  const { execFileSync } = await import('node:child_process');
+  let ff = true; try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch { ff = false; console.log('Nincs ffmpeg: a számláló-videó kimarad.'); }
+  if (ff) for (const c of counterJobs) {
+    const dir = fs.mkdtempSync(path.join(OUT, '.frames-'));
+    for (let i = 0; i < c.frames.length; i++) await shot(c.frames[i], path.join(dir, `f${String(i).padStart(3, '0')}.png`));
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '24', '-i', path.join(dir, 'f%03d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-r', '24', path.join(OUT, c.file)]);
+    fs.rmSync(dir, { recursive: true, force: true });
   }
   await browser.close();
-  console.log(`${jobs.length} kép: ${OUT}`);
+  console.log(`${jobs.length} kép, ${ff ? counterJobs.length : 0} videó: ${OUT}`);
 }

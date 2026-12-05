@@ -36,3 +36,10 @@ def test_bot_week_curve_from_balance_and_pnl():
 def test_bot_week_empty():
     b = h.bot_week([rec("2026-11-20 10:00", "500", "10500")], CFG, date(2026, 11, 23), date(2026, 11, 29))
     assert b["kotesek"] == [] and b["gorbe"] == [10500] and b["heti_pct"] == 0
+
+
+def test_weeks_between():
+    import heti_osszes as o
+    assert o.weeks_between(date(2026, 11, 4), date(2026, 11, 29)) == [
+        date(2026, 11, 8), date(2026, 11, 15), date(2026, 11, 22), date(2026, 11, 29)]
+    assert o.weeks_between(date(2026, 11, 29), date(2026, 11, 29)) == [date(2026, 11, 29)]
