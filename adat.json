@@ -1,0 +1,147 @@
+{
+  "het_vasarnap": "2026-12-06",
+  "idoszak": "nov. 30. – dec. 6.",
+  "robotok": [
+    {
+      "nev": "Kereskedő robot 1",
+      "indulo": 10000.0,
+      "het_eleji": 10000.0,
+      "het_vegi": 10522.46,
+      "heti_usd": 522.46,
+      "heti_pct": 5.22,
+      "indulas_ota_pct": 5.22,
+      "kotesek": [
+        {
+          "zaras": "2026-12-04 21:00:00",
+          "nyitas": "2026-12-04 14:45:00",
+          "instrumentum": "S&P 500",
+          "irany": "Short",
+          "belepo": 7361.75,
+          "kilepo": 7303.0,
+          "eredmeny": 522.46,
+          "egyenleg": 10522.46
+        }
+      ],
+      "nyero": 1,
+      "gorbe": [
+        10000.0,
+        10522.46
+      ]
+    },
+    {
+      "nev": "Kereskedő robot 2",
+      "indulo": 10000.0,
+      "het_eleji": 12093.75,
+      "het_vegi": 12164.85,
+      "heti_usd": 71.1,
+      "heti_pct": 0.59,
+      "indulas_ota_pct": 21.65,
+      "kotesek": [
+        {
+          "zaras": "2026-12-02 05:45:00",
+          "nyitas": "2026-12-02 05:00:00",
+          "instrumentum": "DAX 40",
+          "irany": "Long",
+          "belepo": 25614.7,
+          "kilepo": 25592.7,
+          "eredmeny": -172.8,
+          "egyenleg": 11920.95
+        },
+        {
+          "zaras": "2026-12-04 14:00:00",
+          "nyitas": "2026-12-04 09:00:00",
+          "instrumentum": "Arany",
+          "irany": "Short",
+          "belepo": 3639.83,
+          "kilepo": 3718.69,
+          "eredmeny": -359.99,
+          "egyenleg": 11560.96
+        },
+        {
+          "zaras": "2026-12-04 21:00:00",
+          "nyitas": "2026-12-04 14:45:00",
+          "instrumentum": "S&P 500",
+          "irany": "Short",
+          "belepo": 7361.75,
+          "kilepo": 7303.0,
+          "eredmeny": 603.0,
+          "egyenleg": 12164.85
+        }
+      ],
+      "nyero": 1,
+      "gorbe": [
+        12093.75,
+        11920.95,
+        11560.96,
+        12164.85
+      ]
+    }
+  ],
+  "reszveny": {
+    "top5": [
+      {
+        "ticker": "VOXR",
+        "ceg": "Vox Royalty Corp.",
+        "pont": "7/7",
+        "statusz": "Friss",
+        "hetek": "2",
+        "szektor": "Basic Materials"
+      },
+      {
+        "ticker": "NRDS",
+        "ceg": "NerdWallet, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "6",
+        "szektor": "Communication Services"
+      },
+      {
+        "ticker": "BZ",
+        "ceg": "KANZHUN LIMITED - American Depo",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "6",
+        "szektor": "Communication Services"
+      },
+      {
+        "ticker": "RELY",
+        "ceg": "Remitly Global, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "6",
+        "szektor": "Technology"
+      },
+      {
+        "ticker": "VTMX",
+        "ceg": "Corporacion Inmobiliaria Vesta,",
+        "pont": "6/7",
+        "statusz": "Stabil",
+        "hetek": "5",
+        "szektor": "Real Estate"
+      }
+    ],
+    "fo": {
+      "ticker": "CART",
+      "ceg": "Maplebear Inc.",
+      "pont": "6/7",
+      "statusz": "Új",
+      "hetek": "1",
+      "szektor": "Consumer Cyclical",
+      "mi": "⚠ nincs (a hírekben szereplő DoorDash-ügylet ellenőrizendő)\n\nAz Instacart (Maplebear) élelmiszer-kiszállítási piactér, vállalati technológiai megoldásokat és hirdetési platformot is kínál kereskedőknek. Erőssége a közel 1 mrd dolláros szabad cash flow, a pozitív működési árrés (14,5%) és az eladósodottság hiánya. Fő kockázat a DoorDash, az Uber és más kiszállítók versenye, valamint a friss hírek szerint a DoorDash-ügylet antitröszt-vizsgálata. A hírcímekből nem derül ki pontosan az ügylet jellege és állása, ezt ellenőrizni kell. Új szereplő a listán, 3,2 éve jegyzik. Javaslat: igen, mert nagy, nyereséges és jó cash flow-t termel, de először az ügylet státuszát kell tisztázni."
+    },
+    "uj": [
+      "CART"
+    ],
+    "visszatert": [
+      "YMM"
+    ],
+    "kiesett": [],
+    "kiemeles": {
+      "ticker": "CART",
+      "ceg": "Maplebear Inc.",
+      "cimke": "Új belépő",
+      "szoveg": "⚠ nincs (a hírekben szereplő DoorDash-ügylet ellenőrizendő)\n\nAz Instacart (Maplebear) élelmiszer-kiszállítási piactér, vállalati technológiai megoldásokat és hirdetési platformot is kínál kereskedőknek. Erőssége a közel 1 mrd dolláros szabad cash flow, a pozitív működési árrés (14,5%) és az eladósodottság hiánya. Fő kockázat a DoorDash, az Uber és más kiszállítók versenye, valamint a friss hírek szerint a DoorDash-ügylet antitröszt-vizsgálata. A hírcímekből nem derül ki pontosan az ügylet jellege és állása, ezt ellenőrizni kell. Új szereplő a listán, 3,2 éve jegyzik. Javaslat: igen, mert nagy, nyereséges és jó cash flow-t termel, de először az ügylet státuszát kell tisztázni.",
+      "pont": "6/7"
+    }
+  }
+}
