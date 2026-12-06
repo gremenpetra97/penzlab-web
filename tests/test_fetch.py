@@ -96,3 +96,22 @@ def test_guess_instrument():
     assert f.guess_instrument({"jel": "fibo 61.8", "belepo": "3700.5"}, spec) == "Arany"
     assert f.guess_instrument({"jel": "DAX – kitörő engulfing"}, spec) == "DAX 40"
     assert f.guess_instrument({"jel": "törés 15min"}, spec) == "Arany"
+
+
+def test_split_warning():
+    assert f.split_warning("⚠ nincs\n\nSzöveg") == ("Szöveg", "")
+    assert f.split_warning("⚠ nincs (ügylet ellenőrizendő)\n\nSzöveg") == ("Szöveg", "ügylet ellenőrizendő")
+    assert f.split_warning("⚠ Magas eladósodottság\n\nSzöveg") == ("Szöveg", "Magas eladósodottság")
+    assert f.split_warning("Csak szöveg") == ("Csak szöveg", "")
+
+
+def test_bot_history():
+    rows = [BOT2, row("élő", "2026-11-13 21:00", "-1", "269.72", "10269.72"), row("élő", "2026-11-17 15:30", "-1", "-178.5", "10091.22")]
+    b = f.build_bot(Fake({"Lezart": g(rows)}), "id", f.CFG["bots"][1])
+    assert [h["b"] for h in b["history"]] == [10000.0, 10269.72, 10091.22]
+    assert b["trades"] == 2 and b["wins"] == 1
+
+
+def test_strip_advice():
+    body, _ = f.split_warning("⚠ nincs\n\nJó cég. Új a listán. Javaslat: igen, mert nagy.\n\nMásik bekezdés.")
+    assert "Javaslat" not in body and "Jó cég. Új a listán." in body and "Másik bekezdés." in body

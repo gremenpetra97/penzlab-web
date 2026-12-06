@@ -1,0 +1,49 @@
+---
+// Egyenleg-görbe a lezárt pozíciókból (szerveroldali SVG, rajzolódó animációval).
+interface Props { history: { t: string; b: number }[]; start: number; currency?: string; compact?: boolean }
+const { history, start, compact = false } = Astro.props;
+const W = 600, H = compact ? 170 : 220, P = 8;
+const pts = history.length > 1 ? history : [{ t: '', b: start }, { t: '', b: start }];
+const vals = pts.map((p) => p.b);
+let lo = Math.min(...vals, start), hi = Math.max(...vals, start);
+const pad = (hi - lo || start * 0.02) * 0.15; lo -= pad; hi += pad;
+const x = (i: number) => P + (i * (W - 2 * P)) / (pts.length - 1);
+const y = (v: number) => P + ((hi - v) * (H - 2 * P)) / (hi - lo);
+const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.b).toFixed(1)}`).join(' ');
+const area = `M${x(0)},${H} L${line.replaceAll(' ', ' L')} L${x(pts.length - 1)},${H} Z`;
+const up = vals[vals.length - 1] >= start;
+const col = up ? '#9fc48a' : '#e07a5f';
+const gid = 'eg' + Math.random().toString(36).slice(2, 8);
+const last = pts[pts.length - 1];
+const first = pts.find((p) => p.t)?.t?.slice(0, 10);
+---
+<figure class:list={['eq', 'reveal', { compact }]}>
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Egyenleg-görbe: ${start} induló tőkéről ${last.b} jelenlegire, ${pts.length - 1} lezárt pozíció alapján`}>
+    <defs>
+      <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={col} stop-opacity=".35" /><stop offset="1" stop-color={col} stop-opacity="0" /></linearGradient>
+    </defs>
+    <line x1="0" x2={W} y1={y(start)} y2={y(start)} class="base" />
+    <path d={area} fill={`url(#${gid})`} class="area" />
+    <polyline points={line} fill="none" stroke={col} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="ln" style={`filter:drop-shadow(0 0 6px ${col})`} />
+    <circle cx={x(pts.length - 1)} cy={y(last.b)} r="5" fill={col} class="dot" />
+  </svg>
+  <figcaption>
+    <span>Induló tőke: szaggatott vonal</span>
+    <span>{pts.length - 1} lezárt pozíció{first ? ` · ${first} óta` : ''}</span>
+  </figcaption>
+</figure>
+<style>
+  .eq { margin: 0; }
+  .eq svg { width: 100%; height: 220px; display: block; overflow: visible; }
+  .eq.compact svg { height: 170px; }
+  .base { stroke: var(--sand); stroke-opacity: .45; stroke-dasharray: 5 6; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .ln { vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1) .15s; }
+  .area { opacity: 0; transition: opacity 1s ease 1.2s; }
+  .dot { opacity: 0; transition: opacity .4s ease 1.9s; }
+  .eq.in .ln, :global(.no-js) .ln { stroke-dashoffset: 0; }
+  .eq.in .area, .eq.in .dot, :global(.no-js) .area, :global(.no-js) .dot { opacity: 1; }
+  .eq.in .dot { animation: ping 2s ease-out 2.2s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes ping { 0% { opacity: 1; } 60% { opacity: .35; } 100% { opacity: 1; } }
+  figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: .8rem; margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .ln { transition: none; stroke-dashoffset: 0; } .area, .dot { opacity: 1; transition: none; } }
+</style>

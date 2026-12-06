@@ -1,0 +1,49 @@
+---
+// Futó "ÉLŐ" sáv: a robotok eredménye és a részvényszűrő hírei, a legutóbbi build adataiból.
+import bot from '../data/live/bot.json';
+import stock from '../data/live/reszveny.json';
+import { pct } from '../lib/format';
+type B = { name: string; startBalance: number; currentBalance: number };
+const items: { t: string; v?: string; cls?: string; href: string }[] = [];
+for (const b of bot.bots as B[]) {
+  const p = ((b.currentBalance - b.startBalance) / b.startBalance) * 100;
+  items.push({ t: b.name, v: pct(Math.round(p * 100) / 100), cls: p >= 0 ? 'pos' : 'neg', href: '/bot-labor/' });
+}
+const rows = stock.rows as Record<string, string>[];
+const week = (stock as any).week as Record<string, string> | undefined;
+if (week?.Ticker) items.push({ t: 'A hét cége', v: `${week.Ticker} ${week['Pénzlab-pontszám'] ?? ''}`.trim(), cls: 'pos', href: '/reszvenyszuro/' });
+const fresh = rows.filter((r) => /^új/i.test(r['Státusz'] ?? '')).map((r) => r.Ticker);
+if (fresh.length) items.push({ t: 'Új a szűrőn', v: fresh.join(', '), href: '/reszvenyszuro/' });
+items.push({ t: 'Cégek a listán', v: String(rows.length), href: '/reszvenyszuro/' });
+const perfect = rows.filter((r) => r['Pénzlab-pontszám'] === '7/7').length;
+if (perfect) items.push({ t: '7/7 pontos cégek', v: String(perfect), href: '/reszvenyszuro/' });
+---
+<div class="ticker" aria-label="Élő adatok">
+  <span class="tk-live"><i class="live-dot"></i> ÉLŐ</span>
+  <div class="tk-viewport">
+    <div class="tk-track">
+      {[0, 1].map((k) => (
+        <div class="tk-group" aria-hidden={k === 1 ? 'true' : undefined}>
+          {items.map((it) => (
+            <a href={it.href} tabindex={k === 1 ? -1 : undefined}>{it.t} {it.v && <b class={it.cls}>{it.v}</b>}</a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .ticker { display: flex; align-items: center; height: 34px; border-bottom: 1px solid var(--line); background: #17130e; font: 500 .82rem var(--display); overflow: hidden; }
+  .tk-live { flex: none; display: flex; align-items: center; gap: 7px; padding: 0 12px; height: 100%; color: var(--brick); font-weight: 700; letter-spacing: .08em; border-right: 1px solid var(--line); background: #1b1611; }
+  .tk-viewport { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .tk-track { display: flex; width: max-content; animation: tk 38s linear infinite; }
+  .ticker:hover .tk-track { animation-play-state: paused; }
+  .tk-group { display: flex; }
+  .tk-group a { color: var(--muted); text-decoration: none; padding: 0 22px; white-space: nowrap; border-right: 1px solid rgba(61,52,40,.7); }
+  .tk-group a:hover { color: var(--text); }
+  .tk-group b { margin-left: 4px; color: var(--text); }
+  .tk-group b.pos { color: var(--green); text-shadow: var(--glow-green); }
+  .tk-group b.neg { color: var(--brick); }
+  @keyframes tk { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tk-track { animation: none; } .tk-viewport { overflow-x: auto; } }
+</style>

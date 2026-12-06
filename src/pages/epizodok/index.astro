@@ -2,17 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import { episodes } from '../../data/episodes';
 import { huDate } from '../../lib/format';
+import ReelsWall from '../../components/ReelsWall.astro';
 ---
-<Base title="Epizódok" description="A Pénzlab összes része: Feri története az első fizetéstől a befektetésekig.">
+<Base title="Videók" description="A Pénzlab reelsei és epizódjai: Feri története az első fizetéstől a befektetésekig.">
   <div class="wrap">
     <header class="page-head">
-      <span class="eyebrow">Epizódok</span>
-      <h1>Feri útja, részről részre</h1>
-      <p>Kéthetente új rész. Mindegyik önmagában is érthető, de sorban nézve látod, hogyan alakul Feri havi terve.</p>
+      <span class="eyebrow">Videók</span>
+      <h1>30 másodperc, <span class="neon-g">egy pénzügyi igazság</span></h1>
+      <p>Hetente több új reel Instagramon, TikTokon, YouTube Shortson és Facebookon. Itt mindet megtalálod egy helyen.</p>
     </header>
+    <section style="margin-bottom:48px"><ReelsWall /></section>
+    <h2 class="reveal">Hosszabb részek</h2>
     <div class="grid grid-3" style="margin-bottom:48px">
       {episodes.map((e) => (
-        <a class="card ep" href={`/epizodok/${e.slug}/`}>
+        <a class="card ep glow-card reveal" href={`/epizodok/${e.slug}/`}>
           <img src={e.thumb ?? e.image} alt="" width="1680" height="944" loading="lazy" />
           <span class="eyebrow">{e.number}. rész · {huDate(e.date)}</span>
           <h3>{e.title}</h3>

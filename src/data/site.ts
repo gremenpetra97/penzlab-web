@@ -4,7 +4,6 @@ export const site = {
   slogan: 'Amit az iskolában nem mondtak el',
   description:
     'Pénzügyek érthetően, 20-as éveid elejére: fizetés, költségvetés, vésztartalék, befektetés. Feri története, lépésről lépésre.',
-  // TODO: ellenőrizni a pontos profil-linkeket
   social: [
     { name: 'YouTube', url: 'https://www.youtube.com/@penzlab' },
     { name: 'Instagram', url: 'https://www.instagram.com/penzlab/' },
@@ -12,10 +11,11 @@ export const site = {
     { name: 'Facebook', url: 'https://www.facebook.com/penzlab' },
   ],
   nav: [
-    { href: '/epizodok/', label: 'Epizódok' },
-    { href: '/szojegyzek/', label: 'Szójegyzék' },
+    { href: '/epizodok/', label: 'Videók' },
+    { href: '/kalkulatorok/', label: 'Kalkulátorok' },
     { href: '/bot-labor/', label: 'Bot-labor' },
     { href: '/reszvenyszuro/', label: 'Részvényszűrő' },
+    { href: '/szojegyzek/', label: 'Szójegyzék' },
     { href: '/rolunk/', label: 'Rólunk' },
   ],
 };

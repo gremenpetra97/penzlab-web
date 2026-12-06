@@ -1,14 +1,15 @@
 ---
 import { money, pct, signClass } from '../lib/format';
-interface Props { bot: { currency: string; startBalance: number; currentBalance: number } }
+interface Props { bot: { currency: string; startBalance: number; currentBalance: number; trades?: number; wins?: number } }
 const { bot } = Astro.props;
 const diff = bot.currentBalance - bot.startBalance;
 const p = (diff / bot.startBalance) * 100;
+const rate = bot.trades ? Math.round(((bot.wins ?? 0) / bot.trades) * 100) : null;
 ---
-<div class="grid grid-4 stats">
+<div class="stats">
   <div class="stat"><span class="label">Induló tőke</span><span class="value">{money(bot.startBalance, bot.currency)}</span></div>
-  <div class="stat"><span class="label">Aktuális egyenleg</span><span class="value neon-g">{money(bot.currentBalance, bot.currency)}</span></div>
-  <div class="stat"><span class="label">Eredmény</span><span class:list={['value', signClass(diff)]}>{diff > 0 ? '+' : ''}{money(diff, bot.currency)}</span></div>
-  <div class="stat"><span class="label">Eredmény %</span><span class:list={['value', signClass(diff)]}>{pct(p)}</span></div>
+  <div class="stat"><span class="label">Aktuális egyenleg</span><span class="value neon-g" data-count={bot.currentBalance} data-from={bot.startBalance} data-dec="2" data-suf={` ${bot.currency}`}>{money(bot.currentBalance, bot.currency)}</span></div>
+  <div class="stat"><span class="label">Eredmény</span><span class:list={['value', signClass(diff)]}>{pct(Math.round(p * 100) / 100)}</span><span class="sub">{diff > 0 ? '+' : ''}{money(diff, bot.currency)}</span></div>
+  <div class="stat"><span class="label">Nyerő pozíciók</span><span class="value">{rate === null ? '–' : `${rate}%`}</span><span class="sub">{bot.trades ? `${bot.wins} / ${bot.trades} lezárt` : 'még nincs lezárt'}</span></div>
 </div>
-<style>.stats { gap: 24px; } @media (max-width: 719px) { .stats { grid-template-columns: 1fr 1fr; } }</style>
+<style>.stats { display: grid; gap: 20px 24px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } .stats :global(.value) { font-size: clamp(1.15rem, 2.2vw, 1.6rem); white-space: nowrap; } .sub { display: block; color: var(--muted); font-size: .82rem; } @media (max-width: 380px) { .stats { grid-template-columns: 1fr 1fr; } .stats :global(.value) { font-size: 1.05rem; } }</style>

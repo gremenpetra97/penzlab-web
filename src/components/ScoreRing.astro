@@ -1,0 +1,27 @@
+---
+// Neon gyűrű a Pénzlab-pontszámhoz (pl. "6/7").
+interface Props { score?: string; size?: number }
+const { score = '', size = 44 } = Astro.props;
+const m = /^(\d+)\s*\/\s*(\d+)$/.exec(score.trim());
+const n = m ? Number(m[1]) : 0, of = m ? Number(m[2]) : 7;
+const k = of ? n / of : 0;
+const col = k >= 0.85 ? '#9fc48a' : k >= 0.7 ? '#c9a28a' : '#e07a5f';
+const r = 16, c = 2 * Math.PI * r;
+---
+{m ? (
+  <span class="ring" style={`--s:${size}px`} title={`Pénzlab-pontszám: ${n}/${of}`}>
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r={r} class="bg" />
+      <circle cx="20" cy="20" r={r} class="fg" stroke={col} stroke-dasharray={`${(c * k).toFixed(2)} ${c.toFixed(2)}`} style={`filter:drop-shadow(0 0 3px ${col})`} />
+    </svg>
+    <span class="t" style={`color:${col}`}>{n}<small>/{of}</small></span>
+  </span>
+) : <span>{score}</span>}
+<style>
+  .ring { position: relative; display: inline-grid; place-items: center; width: var(--s); height: var(--s); vertical-align: middle; }
+  .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .bg { fill: none; stroke: var(--line); stroke-width: 3.5; }
+  .fg { fill: none; stroke-width: 3.5; stroke-linecap: round; }
+  .t { font: 700 calc(var(--s) * .32) var(--display); line-height: 1; }
+  .t small { font-size: .62em; opacity: .7; }
+</style>

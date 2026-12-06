@@ -154,11 +154,38 @@ def build_bot(sh, sid, c):
     labels = [label for _, label in cols]
     pnl_label = next((label for src, label in cols if src == pnl_col), None)
     last = [pick(r, cols, c.get("value_maps")) for r in recs[-c["last_n"]:]][::-1]
+    # egyenleggörbe a weboldalnak: induló tőke, majd minden élő zárás utáni egyenleg
+    bal = float(c["start_balance"])
+    history = [{"t": "", "b": round(bal, 2)}]
+    for r in recs:
+        given = to_num(r.get(bal_col)) if bal_col else None
+        bal = given if given is not None else bal + (to_num(r.get(pnl_col)) or 0.0)
+        history.append({"t": str(r.get(c.get("sort_by") or "", ""))[:16], "b": round(bal, 2)})
+    wins = sum(1 for r in recs if (to_num(r.get(pnl_col)) or 0) > 0)
     return {
+        "trades": len(recs), "wins": wins, "history": history,
         "name": c["name"], "description": c.get("description", ""), "currency": c["currency"],
         "startBalance": c["start_balance"], "currentBalance": round(current, 2),
         "columns": labels, "pnlColumn": pnl_label, "positions": last,
     }
+
+
+def strip_advice(text):
+    """A weboldalon nincs vételi ajánlás: a 'Javaslat: ...' mondatokat a bekezdés végéig kiveszi."""
+    return re.sub(r"\s*(?:Javaslat|Ajánlás|Összegzés: (?:vételre|vegyél))\s*:[^\n]*", "", text).strip()
+
+
+def split_warning(text):
+    """Az MI-szöveg elején álló '⚠ ...' bekezdést külön veszi; a '⚠ nincs' figyelmeztetést elhagyja."""
+    text = strip_advice(str(text).strip())
+    if not text.startswith("⚠"):
+        return text, ""
+    head, _, body = text.partition("\n\n")
+    note = head.lstrip("⚠ ").strip()
+    m = re.match(r"(?i)nincs\s*(?:figyelmeztetés)?\s*\(?(.*?)\)?$", note)
+    if m:
+        note = m.group(1).strip()
+    return body.strip() or text, note
 
 
 def build_stock(sh, sid, c=None):
@@ -196,12 +223,20 @@ def build_stock(sh, sid, c=None):
                 if not rec.get(text_col):
                     continue
                 item = {k: rec.get(k, "") for k in ah if k not in (text_col, label_col, date_col)}
-                item["analysis"] = rec[text_col]
+                item["analysis"], item["note"] = split_warning(rec[text_col])
                 if label_col:
                     item["label"] = rec.get(label_col, "")
                 top.append(item)
+    rows_out = [pick(r, c["columns"], None, c.get("value_formats")) for r in kept]
+    # a hét cége: az MI által elemzett új belépő (ha nincs, az első elemzett cég), a pontszámával
+    pick_top = next((t for t in top if "új" in t.get("label", "").lower()), top[0] if top else None)
+    week = None
+    if pick_top:
+        tick = pick_top.get("Ticker", "")
+        row = next((r for r in rows_out if r.get("Ticker") == tick), {})
+        week = {**row, **pick_top}
     return {"sample": False, "updated": NOW, "columns": [label for _, label in c["columns"]],
-            "rows": [pick(r, c["columns"], None, c.get("value_formats")) for r in kept], "top": top}
+            "rows": rows_out, "top": top, "week": week}
 
 
 def main():

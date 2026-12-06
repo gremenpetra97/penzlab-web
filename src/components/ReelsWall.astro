@@ -1,0 +1,74 @@
+---
+import { reelWall } from '../data/reels';
+import { site } from '../data/site';
+const list = reelWall();
+const link = (n: string) => site.social.find((s) => s.name === n)?.url ?? '#';
+const short = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' });
+---
+<div class="rw">
+  <button class="rw-nav prev" type="button" aria-label="Előző reelek">‹</button>
+  <ul class="rw-track">
+    {list.map((r, i) => (
+      <li class="reel reveal" style={`--d:${Math.min(i, 5) * 0.06}s`}>
+        <div class="reel-media">
+          {r.video
+            ? <video muted loop playsinline preload="none" poster={r.poster} data-src={r.video} aria-hidden="true"></video>
+            : <img src={r.poster} alt="" width="432" height="768" loading="lazy" />}
+          <span class:list={['reel-badge', { soon: r.soon }]}>{r.soon ? `Hamarosan · ${short(r.date)}` : r.tag}</span>
+        </div>
+        <div class="reel-body">
+          <p class="reel-title">{r.title}</p>
+          <div class="reel-links">
+            <a href={link('Instagram')} target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href={link('TikTok')} target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>
+            <a href={link('YouTube')} target="_blank" rel="noopener" aria-label="YouTube Shorts">YT</a>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <button class="rw-nav next" type="button" aria-label="Következő reelek">›</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.rw').forEach((wall) => {
+    const track = wall.querySelector<HTMLElement>('.rw-track')!;
+    const step = () => (track.querySelector('.reel') as HTMLElement)?.offsetWidth + 16 || 260;
+    wall.querySelector('.prev')?.addEventListener('click', () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+    wall.querySelector('.next')?.addEventListener('click', () => track.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && e.intersectionRatio > 0.6) {
+          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          v.play().catch(() => {});
+        } else v.pause();
+      });
+    }, { threshold: [0, 0.6] });
+    wall.querySelectorAll('video').forEach((v) => io.observe(v));
+  });
+</script>
+
+<style>
+  .rw { position: relative; }
+  .rw-track { list-style: none; margin: 0 -16px; padding: 6px 16px 18px; display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 240px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .reel { scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .reel:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: 0 0 26px rgba(159,196,138,.22); }
+  .reel-media { position: relative; aspect-ratio: 9/16; background: #14110d; }
+  .reel-media video, .reel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reel-badge { position: absolute; left: 10px; top: 10px; font: 600 .75rem var(--display); padding: 4px 10px; border-radius: 999px; background: rgba(30,26,20,.85); color: var(--green); border: 1px solid rgba(159,196,138,.5); }
+  .reel-badge.soon { color: var(--brick); border-color: rgba(224,122,95,.6); }
+  .reel-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .reel-title { margin: 0; font: 600 .95rem/1.35 var(--display); color: var(--text); flex: 1; }
+  .reel-links { display: flex; gap: 6px; }
+  .reel-links a { flex: 1; text-align: center; font: 600 .78rem var(--display); padding: 6px 0; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+  .reel-links a:hover { color: var(--green); border-color: var(--green); }
+  .rw-nav { display: none; }
+  @media (min-width: 900px) {
+    .rw-nav { display: grid; place-items: center; position: absolute; top: 40%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(30,26,20,.9); color: var(--green); font-size: 1.6rem; cursor: pointer; }
+    .rw-nav:hover { border-color: var(--green); box-shadow: var(--glow-green); }
+    .prev { left: -22px; } .next { right: -22px; }
+  }
+</style>

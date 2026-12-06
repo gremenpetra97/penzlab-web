@@ -1,86 +1,144 @@
 {
   "sample": true,
-  "updated": "2026-11-30T20:00:00Z",
+  "updated": "2026-12-06T07:30:00Z",
   "bots": [
     {
       "name": "Kereskedő robot 1",
       "description": "",
       "currency": "USD",
       "startBalance": 10000,
-      "currentBalance": 10000,
+      "currentBalance": 10522.46,
       "columns": [
         "Zárás",
         "Instrumentum",
         "Irány",
         "Belépő",
         "Kilépő",
-        "R",
         "Eredmény ($)"
       ],
       "pnlColumn": "Eredmény ($)",
-      "positions": []
+      "positions": [
+        {
+          "Zárás": "2026-12-04 21:00",
+          "Instrumentum": "S&P 500",
+          "Irány": "Short",
+          "Belépő": "7361.75",
+          "Kilépő": "7303.0",
+          "Eredmény ($)": "522.46"
+        }
+      ],
+      "trades": 1,
+      "wins": 1,
+      "history": [
+        {
+          "t": "",
+          "b": 10000
+        },
+        {
+          "t": "2026-12-04 21:00",
+          "b": 10522.46
+        }
+      ]
     },
     {
       "name": "Kereskedő robot 2",
       "description": "",
       "currency": "USD",
       "startBalance": 10000,
-      "currentBalance": 12093.75,
+      "currentBalance": 12164.85,
       "columns": [
         "Zárás",
         "Instrumentum",
         "Irány",
         "Belépő",
         "Kilépő",
-        "R",
         "Eredmény ($)"
       ],
       "pnlColumn": "Eredmény ($)",
       "positions": [
         {
-          "Zárás": "2026-11-25 20:15",
+          "Zárás": "2026-12-04 21:00",
+          "Instrumentum": "S&P 500",
           "Irány": "Short",
-          "Belépő": "3512.82",
-          "Kilépő": "3580.15",
-          "R": "-1.009",
-          "Eredmény ($)": "-213.61",
-          "Instrumentum": "Arany"
+          "Belépő": "7361.75",
+          "Kilépő": "7303.0",
+          "Eredmény ($)": "603.0"
         },
         {
-          "Zárás": "2026-11-25 20:15",
+          "Zárás": "2026-12-04 14:00",
+          "Instrumentum": "Arany",
           "Irány": "Short",
-          "Belépő": "3523.78",
-          "Kilépő": "3574.67",
-          "R": "-1.013",
-          "Eredmény ($)": "-214.29",
-          "Instrumentum": "Arany"
+          "Belépő": "3639.83",
+          "Kilépő": "3718.69",
+          "Eredmény ($)": "-359.99"
         },
         {
-          "Zárás": "2026-11-24 14:00",
+          "Zárás": "2026-12-02 05:45",
+          "Instrumentum": "DAX 40",
           "Irány": "Long",
-          "Belépő": "25171.5",
-          "Kilépő": "25061.1",
-          "R": "-0.496",
-          "Eredmény ($)": "-125.48",
-          "Instrumentum": "DAX 40"
+          "Belépő": "25614.7",
+          "Kilépő": "25592.7",
+          "Eredmény ($)": "-172.8"
+        }
+      ],
+      "trades": 13,
+      "wins": 7,
+      "history": [
+        {
+          "t": "",
+          "b": 10000
         },
         {
-          "Zárás": "2026-11-19 21:15",
-          "Irány": "Short",
-          "Belépő": "3763.03",
-          "Kilépő": "3657.01",
-          "R": "2.971",
-          "Eredmény ($)": "506.62",
-          "Instrumentum": "Arany"
+          "t": "2026-11-13 21:00",
+          "b": 10269.72
         },
         {
-          "Zárás": "2026-11-19 19:45",
-          "Irány": "Short",
-          "Belépő": "3773.35",
-          "Kilépő": "3666.54",
-          "R": "2.97",
-          "Eredmény ($)": "506.45",
-          "Instrumentum": "Arany"
+          "t": "2026-11-17 15:30",
+          "b": 10091.22
+        },
+        {
+          "t": "2026-11-19 03:00",
+          "b": 10597.67
+        },
+        {
+          "t": "2026-11-19 15:15",
+          "b": 11103.35
+        },
+        {
+          "t": "2026-11-19 15:30",
+          "b": 11634.06
+        },
+        {
+          "t": "2026-11-19 19:45",
+          "b": 12140.51
+        },
+        {
+          "t": "2026-11-19 21:15",
+          "b": 12647.13
+        },
+        {
+          "t": "2026-11-24 14:00",
+          "b": 12521.65
+        },
+        {
+          "t": "2026-11-25 20:15",
+          "b": 12307.36
+        },
+        {
+          "t": "2026-11-25 20:15",
+          "b": 12093.75
+        },
+        {
+          "t": "2026-12-02 05:45",
+          "b": 11920.95
+        },
+        {
+          "t": "2026-12-04 14:00",
+          "b": 11560.96
+        },
+        {
+          "t": "2026-12-04 21:00",
+          "b": 12164.85
         }
       ]
     }

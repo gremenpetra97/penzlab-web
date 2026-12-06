@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import Ticker from '../components/Ticker.astro';
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = site.description, image = '/img/feri32_hatulrol_laptop.webp' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} – ${site.slogan}`;
@@ -8,9 +9,10 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
-<html lang="hu">
+<html lang="hu" class="no-js">
 <head>
   <meta charset="utf-8" />
+  <script is:inline>document.documentElement.classList.remove('no-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
@@ -39,6 +41,7 @@ const canonical = new URL(path, Astro.site);
         ))}
       </nav>
     </div>
+    <Ticker />
   </header>
   <main><slot /></main>
   <footer class="foot">
@@ -65,6 +68,38 @@ const canonical = new URL(path, Astro.site);
       <p class="muted small">© {new Date().getFullYear()} Pénzlab</p>
     </div>
   </footer>
+  <script>
+    // Scroll-animáció: a .reveal elemek beúsznak, amikor a képernyőre érnek.
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    } else els.forEach((el) => el.classList.add('in'));
+
+    // Számláló: [data-count] elemek felpörögnek a végső értékre, amikor láthatóvá válnak.
+    const fmt = (n: number, d: number) => n.toLocaleString('hu-HU', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const run = (el: HTMLElement) => {
+      const to = Number(el.dataset.count), from = Number(el.dataset.from ?? 0), d = Number(el.dataset.dec ?? 0);
+      const pre = el.dataset.pre ?? '', suf = el.dataset.suf ?? '';
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = pre + fmt(to, d) + suf; return; }
+      const t0 = performance.now(), dur = 1600;
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + fmt(from + (to - from) * e, d) + suf;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+    if ('IntersectionObserver' in window) {
+      const co = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { run(e.target as HTMLElement); co.unobserve(e.target); }
+      }), { threshold: 0.4 });
+      counters.forEach((c) => co.observe(c));
+    }
+  </script>
 </body>
 </html>
 
@@ -72,16 +107,16 @@ const canonical = new URL(path, Astro.site);
   .top { position: sticky; top: 0; z-index: 20; background: rgba(30, 26, 20, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
-  nav { display: flex; gap: 22px; }
+  nav { display: flex; gap: 20px; }
   nav a { color: var(--muted); text-decoration: none; font-family: var(--display); font-weight: 500; }
   nav a:hover, nav a.active { color: var(--green); }
   .nav-toggle { display: none; }
   .nav-btn { display: none; }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .nav-btn { display: block; width: 32px; height: 32px; cursor: pointer; position: relative; }
     .nav-btn span, .nav-btn span::before, .nav-btn span::after { position: absolute; left: 4px; right: 4px; height: 2px; background: var(--text); content: ''; }
     .nav-btn span { top: 15px; } .nav-btn span::before { top: -8px; left: 0; right: 0; } .nav-btn span::after { top: 8px; left: 0; right: 0; }
-    nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+    nav { display: none; position: absolute; top: 68px; z-index: 5; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
     nav a { padding: 14px 16px; border-top: 1px solid var(--line); }
     .nav-toggle:checked ~ nav { display: flex; }
   }

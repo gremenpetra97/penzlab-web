@@ -1,0 +1,55 @@
+---
+// Feri barátai: mindegyik egy pénzügyi tévhitet képvisel. Kattintásra (vagy egér fölé vitelre) megfordul.
+const friends = [
+  { name: 'Kristóf', topic: 'Kripto', col: '#e07a5f', myth: '„A kripto csak felfelé megy, most kell beszállni, mielőtt lemaradsz.”', real: 'A bitcoin a története során többször is 70–80%-ot esett. Csak annyit tegyél bele, amennyinek az elvesztését nyugodtan kibírod.' },
+  { name: 'Bori', topic: 'Minden a bankban', col: '#c9a28a', myth: '„A bankban biztonságban van a pénzem, ott nem történhet vele semmi.”', real: 'A betétbiztosítás a bank csődjétől véd, az inflációtól nem. Ha a kamat kisebb az inflációnál, a pénzed csendben veszít az értékéből.' },
+  { name: 'Dani', topic: 'Ingatlan', col: '#9fc48a', myth: '„Az ingatlan sosem veszít az értékéből, a tégla az biztos.”', real: 'Az ingatlanárak is estek már, 2008 után itthon is évekig. Sok tőke kell hozzá, lassan adható el, és a fenntartása is pénz.' },
+  { name: 'Tomi', topic: 'Day trading', col: '#e07a5f', myth: '„Napi pár jó trade, és pár hónap alatt meg lehet gazdagodni.”', real: 'A kutatások szerint a napi kereskedők túlnyomó többsége hosszú távon veszít. Tomi is elbukott már egy teljes számlát.' },
+  { name: 'Nagyi', topic: 'Állampapír', col: '#9fc48a', myth: '„Állampapír, és kész. Minden más csak szerencsejáték.”', real: 'Alacsony kockázatú, vésztartaléknak kiváló. Hosszú távon viszont a részvények átlagosan többet hoztak, nagyobb kilengés árán.' },
+];
+---
+<ul class="fc">
+  {friends.map((f, i) => (
+    <li class="reveal" style={`--d:${i * 0.07}s`}>
+      <button class="flip" type="button" aria-pressed="false" style={`--c:${f.col}`}>
+        <span class="face front">
+          <span class="av" aria-hidden="true">{f.name[0]}</span>
+          <span class="nm">{f.name}</span>
+          <span class="tp">{f.topic}</span>
+          <span class="q">{f.myth}</span>
+          <span class="hint">Mítosz · fordítsd meg ↻</span>
+        </span>
+        <span class="face back">
+          <span class="tag">A valóság</span>
+          <span class="r">{f.real}</span>
+          <span class="hint">{f.name} · {f.topic}</span>
+        </span>
+      </button>
+    </li>
+  ))}
+</ul>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.flip').forEach((b) =>
+    b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))),
+  );
+</script>
+<style>
+  .fc { list-style: none; margin: 0 -16px; padding: 4px 16px 16px; display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 260px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
+  @media (min-width: 1000px) { .fc { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; margin: 0; padding: 4px 0 0; } }
+  .fc li { scroll-snap-align: start; perspective: 1000px; }
+  .flip { all: unset; box-sizing: border-box; display: grid; width: 100%; min-height: 300px; cursor: pointer; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+  .flip:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 18px; }
+  .flip[aria-pressed='true'] { transform: rotateY(180deg); }
+  @media (hover: hover) { .flip:hover { transform: rotateY(180deg); } }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); background: var(--panel); }
+  .front { border-top: 3px solid var(--c); }
+  .back { transform: rotateY(180deg); background: linear-gradient(160deg, #26301f, #1f1a14); border-color: rgba(159,196,138,.5); box-shadow: 0 0 30px rgba(159,196,138,.15); }
+  .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 700 1.3rem var(--display); color: var(--c); border: 2px solid var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent); }
+  .nm { font: 700 1.25rem var(--display); color: var(--text); }
+  .tp { font: 600 .78rem var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--c); }
+  .q { color: var(--text); font-style: italic; flex: 1; margin-top: 6px; line-height: 1.5; }
+  .tag { font: 700 .8rem var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--green); text-shadow: var(--glow-green); }
+  .r { color: var(--text); flex: 1; line-height: 1.55; font-size: .98rem; }
+  .hint { font: 500 .78rem var(--display); color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
+</style>

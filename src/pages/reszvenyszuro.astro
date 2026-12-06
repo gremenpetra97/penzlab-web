@@ -5,9 +5,14 @@ import DisclaimerTop from '../components/DisclaimerTop.astro';
 import Updated from '../components/Updated.astro';
 import data from '../data/live/reszveny.json';
 import { toNum } from '../lib/format';
+import ScoreRing from '../components/ScoreRing.astro';
+import WeekCompany from '../components/WeekCompany.astro';
 const cols: string[] = data.columns;
 const rows = data.rows as Record<string, string>[];
-const top = data.top as { label?: string; analysis: string; [k: string]: string | undefined }[];
+const week = (data as any).week as Record<string, string> | undefined;
+const top = (data.top as { label?: string; analysis: string; note?: string; [k: string]: string | undefined }[]).filter((t) => !week || t.Ticker !== week.Ticker);
+const sectors = [...new Set(rows.map((r) => r['Szektor']).filter(Boolean))].sort();
+const SCORE = 'Pénzlab-pontszám';
 const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.every((r) => !r[c] || toNum(r[c]) !== null);
 ---
 <Base title="Részvényszűrő" description="Hetente frissülő részvénylista a Pénzlab saját, pénzügyi adatokon alapuló szűrési szempontjai alapján.">
@@ -20,15 +25,18 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
       <DisclaimerTop kind="reszveny" />
     </header>
 
+    <section style="padding-top:24px"><WeekCompany /></section>
+
     {top.length > 0 && (
-      <section>
-        <h2>A hét kiemeltjei rövid elemzéssel</h2>
+      <section style="padding-top:40px">
+        <h2>További kiemeltek rövid elemzéssel</h2>
         <div class="grid grid-2">
           {top.map((t) => (
-            <article class="card">
+            <article class="card glow-card reveal">
               {t.label && <span class="badge" style="margin-bottom:10px">{t.label}</span>}
-              <h3>{Object.entries(t).filter(([k, v]) => k !== 'analysis' && k !== 'label' && v).map(([, v]) => v).join(' · ')}</h3>
+              <h3>{Object.entries(t).filter(([k, v]) => !['analysis', 'label', 'note'].includes(k) && v).map(([, v]) => v).join(' · ')}</h3>
               <p style="white-space:pre-line">{t.analysis}</p>
+              {t.note && <p class="note">⚠ Ellenőrizendő: {t.note}</p>}
             </article>
           ))}
         </div>
@@ -38,14 +46,34 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
     <section class="section" style="padding-top:40px">
       <h2>A teljes lista <span class="muted" style="font-size:1rem">({rows.length} cég)</span></h2>
       <p class="muted">A <strong>Pénzlab-pontszám</strong> azt mutatja, hogy a cég a saját, 7 szempontból álló rendszerünk szerint hány pontot ért el. A szempontokat nem tesszük közzé.</p>
-      <div class="screen table-wrap">
+      {sectors.length > 1 && (
+        <div class="filters" role="group" aria-label="Szűrés szektor szerint">
+          <button class="chip" type="button" data-sec="" aria-pressed="true">Mind</button>
+          {sectors.map((x) => <button class="chip" type="button" data-sec={x} aria-pressed="false">{x}</button>)}
+        </div>
+      )}
+      <div class="screen table-wrap reveal">
         <table>
-          <thead><tr>{cols.map((c) => <th class:list={{ num: isNum(c) }}>{c}</th>)}</tr></thead>
-          <tbody>{rows.map((r) => <tr>{cols.map((c) => <td class:list={{ num: isNum(c) }}>{c === 'Státusz' && /^új/i.test(r[c] ?? '') ? <span class="badge new">{r[c]}</span> : (r[c] ?? '')}</td>)}</tr>)}</tbody>
+          <thead><tr>{cols.map((c) => <th class:list={{ num: isNum(c) && c !== SCORE }}>{c}</th>)}</tr></thead>
+          <tbody>{rows.map((r) => <tr data-sec={r['Szektor'] ?? ''}>{cols.map((c) => <td class:list={{ num: isNum(c) && c !== SCORE, ring: c === SCORE }}>{c === SCORE ? <ScoreRing score={r[c]} size={40} /> : c === 'Státusz' && /^új/i.test(r[c] ?? '') ? <span class="badge new">{r[c]}</span> : (r[c] ?? '')}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </section>
     <div class="prose" style="margin-bottom:40px"><Disclaimer kind="reszveny" /></div>
   </div>
 </Base>
-<style>.badge.new { border-color: var(--green); color: var(--green); }</style>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll<HTMLElement>('tr[data-sec]').forEach((tr) => { tr.hidden = !!c.dataset.sec && tr.dataset.sec !== c.dataset.sec; });
+  }));
+</script>
+<style>
+  .badge.new { border-color: var(--green); color: var(--green); box-shadow: var(--glow-green); }
+  .note { color: var(--sand); font-size: .88rem; margin-top: 10px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  td.ring { padding-top: 6px; padding-bottom: 6px; }
+  tbody tr { transition: background .2s; }
+  tbody tr:hover { background: rgba(159,196,138,.05); }
+</style>
