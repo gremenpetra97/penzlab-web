@@ -33,15 +33,18 @@ const canonical = new URL(path, Astro.site);
         <img src="/img/logo-dark.png" alt="" width="44" height="45" />
         <span>Pénzlab</span>
       </a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
-      <label for="nav-toggle" class="nav-btn" aria-label="Menü"><span></span></label>
-      <nav>
+      <nav class="dnav" aria-label="Főmenü">
         {site.nav.map((n) => (
           <a href={n.href} class:list={{ active: path.startsWith(n.href) }}>{n.label}</a>
         ))}
       </nav>
     </div>
     <Ticker />
+    <nav class="mnav" aria-label="Főmenü (mobil)">
+      {site.nav.map((n) => (
+        <a href={n.href} class:list={{ active: path.startsWith(n.href) }}>{n.label}</a>
+      ))}
+    </nav>
   </header>
   <main><slot /></main>
   <footer class="foot">
@@ -69,6 +72,8 @@ const canonical = new URL(path, Astro.site);
     </div>
   </footer>
   <script>
+    // Mobilmenü: az aktuális oldal gombja legyen látható a sávban.
+    { const a = document.querySelector<HTMLElement>('.mnav a.active'); const m = a?.parentElement; if (a && m) m.scrollLeft = a.offsetLeft - (m.clientWidth - a.offsetWidth) / 2; }
     // Scroll-animáció: a .reveal elemek beúsznak, amikor a képernyőre érnek.
     const els = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -107,18 +112,18 @@ const canonical = new URL(path, Astro.site);
   .top { position: sticky; top: 0; z-index: 20; background: rgba(30, 26, 20, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
-  nav { display: flex; gap: 20px; }
-  nav a { color: var(--muted); text-decoration: none; font-family: var(--display); font-weight: 500; }
-  nav a:hover, nav a.active { color: var(--green); }
-  .nav-toggle { display: none; }
-  .nav-btn { display: none; }
+  .dnav { display: flex; gap: 20px; }
+  .dnav a { color: var(--muted); text-decoration: none; font-family: var(--display); font-weight: 500; }
+  .dnav a:hover, .dnav a.active { color: var(--green); }
+  .mnav { display: none; }
   @media (max-width: 900px) {
-    .nav-btn { display: block; width: 32px; height: 32px; cursor: pointer; position: relative; }
-    .nav-btn span, .nav-btn span::before, .nav-btn span::after { position: absolute; left: 4px; right: 4px; height: 2px; background: var(--text); content: ''; }
-    .nav-btn span { top: 15px; } .nav-btn span::before { top: -8px; left: 0; right: 0; } .nav-btn span::after { top: 8px; left: 0; right: 0; }
-    nav { display: none; position: absolute; top: 68px; z-index: 5; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
-    nav a { padding: 14px 16px; border-top: 1px solid var(--line); }
-    .nav-toggle:checked ~ nav { display: flex; }
+    .top-in { height: 56px; }
+    .brand img { width: 36px; height: auto; }
+    .dnav { display: none; }
+    .mnav { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; scroll-snap-type: x proximity; border-top: 1px solid rgba(61,52,40,.6); }
+    .mnav::-webkit-scrollbar { display: none; }
+    .mnav a { flex: none; scroll-snap-align: start; font: 600 .88rem var(--display); color: var(--text); text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(44,37,29,.8); }
+    .mnav a.active { color: var(--bg); background: var(--green); border-color: var(--green); box-shadow: var(--glow-green); }
   }
   .foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 48px 0 32px; background: var(--bg-2); }
   .foot-grid { display: grid; gap: 28px; }
