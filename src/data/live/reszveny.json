@@ -1,126 +1,45 @@
 {
-  "sample": true,
-  "updated": "2026-12-06T07:30:00Z",
-  "columns": [
-    "Ticker",
-    "Cég",
-    "Szektor",
-    "Ország",
-    "Státusz",
-    "Hetek a listán",
-    "Pénzlab-pontszám"
-  ],
-  "rows": [
-    {
-      "Ticker": "CART",
-      "Cég": "Maplebear Inc.",
-      "Szektor": "Consumer Cyclical",
-      "Ország": "United States",
-      "Státusz": "Új",
-      "Hetek a listán": "1",
-      "Pénzlab-pontszám": "6/7"
-    },
-    {
-      "Ticker": "VOXR",
-      "Cég": "Vox Royalty Corp.",
-      "Szektor": "Basic Materials",
-      "Ország": "Canada",
-      "Státusz": "Friss",
-      "Hetek a listán": "2",
-      "Pénzlab-pontszám": "7/7"
-    },
-    {
-      "Ticker": "NRDS",
-      "Cég": "NerdWallet, Inc.",
-      "Szektor": "Communication Services",
-      "Ország": "United States",
-      "Státusz": "Stabil",
-      "Hetek a listán": "6",
-      "Pénzlab-pontszám": "7/7"
-    },
-    {
-      "Ticker": "BZ",
-      "Cég": "KANZHUN LIMITED - American Depo",
-      "Szektor": "Communication Services",
-      "Ország": "China",
-      "Státusz": "Stabil",
-      "Hetek a listán": "6",
-      "Pénzlab-pontszám": "7/7"
-    },
-    {
-      "Ticker": "RELY",
-      "Cég": "Remitly Global, Inc.",
-      "Szektor": "Technology",
-      "Ország": "United States",
-      "Státusz": "Stabil",
-      "Hetek a listán": "6",
-      "Pénzlab-pontszám": "7/7"
-    },
-    {
-      "Ticker": "VTMX",
-      "Cég": "Corporacion Inmobiliaria Vesta,",
-      "Szektor": "Real Estate",
-      "Ország": "Mexico",
-      "Státusz": "Stabil",
-      "Hetek a listán": "5",
-      "Pénzlab-pontszám": "6/7"
-    },
-    {
-      "Ticker": "TBLA",
-      "Cég": "Taboola.com Ltd.",
-      "Szektor": "Communication Services",
-      "Ország": "United States",
-      "Státusz": "Stabil",
-      "Hetek a listán": "2",
-      "Pénzlab-pontszám": "5/7"
-    },
-    {
-      "Ticker": "VAL",
-      "Cég": "Valaris Limited",
-      "Szektor": "Energy",
-      "Ország": "United States",
-      "Státusz": "Stabil",
-      "Hetek a listán": "2",
-      "Pénzlab-pontszám": "5/7"
-    },
-    {
-      "Ticker": "IBEX",
-      "Cég": "IBEX Limited",
-      "Szektor": "Technology",
-      "Ország": "United States",
-      "Státusz": "Stabil",
-      "Hetek a listán": "6",
-      "Pénzlab-pontszám": "6/7"
-    },
-    {
-      "Ticker": "DLO",
-      "Cég": "DLocal Limited",
-      "Szektor": "Technology",
-      "Ország": "Uruguay",
-      "Státusz": "Stabil",
-      "Hetek a listán": "2",
-      "Pénzlab-pontszám": "5/7"
-    }
-  ],
-  "top": [
-    {
-      "Ticker": "CART",
-      "Cég": "Maplebear Inc.",
-      "label": "Új belépő",
-      "analysis": "Az Instacart (Maplebear) élelmiszer-kiszállítási piactér, vállalati technológiai megoldásokat és hirdetési platformot is kínál kereskedőknek. Erőssége a közel 1 mrd dolláros szabad cash flow, a pozitív működési árrés (14,5%) és az eladósodottság hiánya. Fő kockázat a DoorDash, az Uber és más kiszállítók versenye, valamint a friss hírek szerint a DoorDash-ügylet antitröszt-vizsgálata. A hírcímekből nem derül ki pontosan az ügylet jellege és állása, ezt ellenőrizni kell. Új szereplő a listán, 3,2 éve jegyzik.",
-      "note": "a hírekben szereplő DoorDash-ügylet ellenőrizendő"
-    }
-  ],
-  "week": {
-    "Ticker": "CART",
-    "Cég": "Maplebear Inc.",
-    "Szektor": "Consumer Cyclical",
-    "Ország": "United States",
-    "Státusz": "Új",
-    "Hetek a listán": "1",
-    "Pénzlab-pontszám": "6/7",
-    "label": "Új belépő",
-    "analysis": "Az Instacart (Maplebear) élelmiszer-kiszállítási piactér, vállalati technológiai megoldásokat és hirdetési platformot is kínál kereskedőknek. Erőssége a közel 1 mrd dolláros szabad cash flow, a pozitív működési árrés (14,5%) és az eladósodottság hiánya. Fő kockázat a DoorDash, az Uber és más kiszállítók versenye, valamint a friss hírek szerint a DoorDash-ügylet antitröszt-vizsgálata. A hírcímekből nem derül ki pontosan az ügylet jellege és állása, ezt ellenőrizni kell. Új szereplő a listán, 3,2 éve jegyzik.",
-    "note": "a hírekben szereplő DoorDash-ügylet ellenőrizendő"
+ "sample": true,
+ "updated": "2026-12-06T07:30:00Z",
+ "columns": [
+  "Ticker",
+  "Cég",
+  "Szektor",
+  "Ország",
+  "Státusz",
+  "Hetek a listán",
+  "Pénzlab-pontszám"
+ ],
+ "rows": [
+  {
+   "Ticker": "CART",
+   "Cég": "Maplebear Inc.",
+   "Szektor": "Consumer Cyclical",
+   "Ország": "United States",
+   "Státusz": "Új",
+   "Hetek a listán": "1",
+   "Pénzlab-pontszám": "6/7"
   }
+ ],
+ "top": [
+  {
+   "Ticker": "CART",
+   "Cég": "Maplebear Inc.",
+   "label": "Új belépő",
+   "analysis": "Az Instacart (Maplebear) élelmiszer-kiszállítási piactér, vállalati technológiai megoldásokat és hirdetési platformot is kínál kereskedőknek. Erőssége a közel 1 mrd dolláros szabad cash flow, a pozitív működési árrés (14,5%) és az eladósodottság hiánya. Fő kockázat a DoorDash, az Uber és más kiszállítók versenye, valamint a friss hírek szerint a DoorDash-ügylet antitröszt-vizsgálata. A hírcímekből nem derül ki pontosan az ügylet jellege és állása, ezt ellenőrizni kell. Új szereplő a listán, 3,2 éve jegyzik.",
+   "note": "a hírekben szereplő DoorDash-ügylet ellenőrizendő"
+  }
+ ],
+ "week": {
+  "Ticker": "CART",
+  "Cég": "Maplebear Inc.",
+  "Szektor": "Consumer Cyclical",
+  "Ország": "United States",
+  "Státusz": "Új",
+  "Hetek a listán": "1",
+  "Pénzlab-pontszám": "6/7",
+  "label": "Új belépő",
+  "analysis": "Az Instacart (Maplebear) élelmiszer-kiszállítási piactér, vállalati technológiai megoldásokat és hirdetési platformot is kínál kereskedőknek. Erőssége a közel 1 mrd dolláros szabad cash flow, a pozitív működési árrés (14,5%) és az eladósodottság hiánya. Fő kockázat a DoorDash, az Uber és más kiszállítók versenye, valamint a friss hírek szerint a DoorDash-ügylet antitröszt-vizsgálata. A hírcímekből nem derül ki pontosan az ügylet jellege és állása, ezt ellenőrizni kell. Új szereplő a listán, 3,2 éve jegyzik.",
+  "note": "a hírekben szereplő DoorDash-ügylet ellenőrizendő"
+ }
 }

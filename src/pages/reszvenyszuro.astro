@@ -1,40 +1,66 @@
 ---
+// A teljes lista szándékosan NINCS kint (felhasználói döntés, 2026-12-06): csak A hét cége + 2 kiemelt,
+// és összesítő számok a listáról. A teljes lista később a Részvényszűrő+ előfizetőknek jár.
 import Base from '../layouts/Base.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import DisclaimerTop from '../components/DisclaimerTop.astro';
 import Updated from '../components/Updated.astro';
 import data from '../data/live/reszveny.json';
-import { toNum } from '../lib/format';
 import ScoreRing from '../components/ScoreRing.astro';
 import WeekCompany from '../components/WeekCompany.astro';
-const cols: string[] = data.columns;
-const rows = data.rows as Record<string, string>[];
-const week = (data as any).week as Record<string, string> | undefined;
-const top = (data.top as { label?: string; analysis: string; note?: string; [k: string]: string | undefined }[]).filter((t) => !week || t.Ticker !== week.Ticker);
-const sectors = [...new Set(rows.map((r) => r['Szektor']).filter(Boolean))].sort();
+type Row = Record<string, string>;
 const SCORE = 'Pénzlab-pontszám';
-const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.every((r) => !r[c] || toNum(r[c]) !== null);
+const rows = data.rows as Row[];
+const week = (data as any).week as Row | undefined;
+const byTicker = new Map(rows.map((r) => [r.Ticker, r]));
+const extra = (data.top as Row[])
+  .filter((t) => !week || t.Ticker !== week.Ticker)
+  .slice(0, 2)
+  .map((t) => ({ ...(byTicker.get(t.Ticker) ?? {}), ...t }));
+const count = (f: (r: Row) => boolean) => rows.filter(f).length;
+const uniq = (k: string) => new Set(rows.map((r) => r[k]).filter(Boolean)).size;
+const scores = [7, 6, 5, 4].map((n) => ({ n, c: count((r) => r[SCORE] === `${n}/7`) })).filter((s) => s.c > 0);
+const fresh = count((r) => /^új/i.test(r['Státusz'] ?? ''));
+const stats = [
+  { v: rows.length, l: 'cég van most a listán' },
+  { v: count((r) => r[SCORE] === '7/7'), l: 'cég kapott 7/7 pontot' },
+  { v: fresh, l: 'új belépő a héten' },
+  { v: uniq('Szektor'), l: `szektor, ${uniq('Ország')} ország` },
+];
+const maxC = Math.max(1, ...scores.map((s) => s.c));
 ---
-<Base title="Részvényszűrő" description="Hetente frissülő részvénylista a Pénzlab saját, pénzügyi adatokon alapuló szűrési szempontjai alapján.">
+<Base title="Részvényszűrő" description="Hetente frissülő részvényszűrő a Pénzlab saját, pénzügyi adatokon alapuló szempontjai alapján: a hét cége és a kiemeltek rövid elemzéssel.">
   <div class="wrap">
     <header class="page-head">
       <span class="eyebrow">Részvényszűrő · hetente frissül</span>
       <h1>Mely cégek mennek át <span class="neon-g">a szűrőnkön?</span></h1>
-      <p>Egy saját program minden héten végignézi a cégek pénzügyi adatait, és egy szempontrendszer alapján szűr. Itt az aktuális lista. A heti új belépőkhöz és a legerősebbnek ítélt cégekhez rövid MI-elemzés is tartozik, vételi ajánlás nélkül.</p>
+      <p>Egy saját program minden héten végignézi a cégek pénzügyi adatait, és egy 7 szempontos rendszer alapján pontoz. Itt a hét cégét és két további kiemeltet mutatjuk rövid MI-elemzéssel, vételi ajánlás nélkül.</p>
       <Updated iso={data.updated} sample={data.sample} />
       <DisclaimerTop kind="reszveny" />
     </header>
 
-    <section style="padding-top:24px"><WeekCompany /></section>
+    <section class="stats reveal" aria-label="A heti lista számokban">
+      {stats.map((s) => (
+        <div class="st"><b class="neon-g" data-count={s.v}>{s.v}</b><span>{s.l}</span></div>
+      ))}
+    </section>
 
-    {top.length > 0 && (
+    <section style="padding-top:32px"><WeekCompany /></section>
+
+    {extra.length > 0 && (
       <section style="padding-top:40px">
-        <h2>További kiemeltek rövid elemzéssel</h2>
+        <h2>További kiemeltek a héten</h2>
         <div class="grid grid-2">
-          {top.map((t) => (
-            <article class="card glow-card reveal">
-              {t.label && <span class="badge" style="margin-bottom:10px">{t.label}</span>}
-              <h3>{Object.entries(t).filter(([k, v]) => !['analysis', 'label', 'note'].includes(k) && v).map(([, v]) => v).join(' · ')}</h3>
+          {extra.map((t) => (
+            <article class="card glow-card reveal xc">
+              <div class="xh">
+                <div>
+                  {t.label && <span class="badge">{t.label}</span>}
+                  <h3><span class="neon-g">{t.Ticker}</span> {t['Cég']}</h3>
+                  <p class="meta">{[t.Szektor, t['Ország']].filter(Boolean).join(' · ')}</p>
+                </div>
+                <ScoreRing score={t[SCORE]} size={60} />
+              </div>
               <p style="white-space:pre-line">{t.analysis}</p>
               {t.note && <p class="note">⚠ Ellenőrizendő: {t.note}</p>}
             </article>
@@ -43,37 +69,42 @@ const isNum = (c: string) => rows.some((r) => toNum(r[c]) !== null) && rows.ever
       </section>
     )}
 
-    <section class="section" style="padding-top:40px">
-      <h2>A teljes lista <span class="muted" style="font-size:1rem">({rows.length} cég)</span></h2>
-      <p class="muted">A <strong>Pénzlab-pontszám</strong> azt mutatja, hogy a cég a saját, 7 szempontból álló rendszerünk szerint hány pontot ért el. A szempontokat nem tesszük közzé.</p>
-      {sectors.length > 1 && (
-        <div class="filters" role="group" aria-label="Szűrés szektor szerint">
-          <button class="chip" type="button" data-sec="" aria-pressed="true">Mind</button>
-          {sectors.map((x) => <button class="chip" type="button" data-sec={x} aria-pressed="false">{x}</button>)}
+    <section class="section" style="padding-top:48px">
+      <div class="full screen reveal">
+        <div>
+          <span class="eyebrow">A teljes lista</span>
+          <h2>{rows.length} cég ment át ezen a héten a szűrőn</h2>
+          <p class="muted">A teljes listát, minden cég pontszámával, szektorával és a heti változásokkal (ki került be, ki esett ki), hamarosan a <strong>Részvényszűrő+</strong> tagjai látják majd, a heti MI-elemzésekkel együtt.</p>
         </div>
-      )}
-      <div class="screen table-wrap reveal">
-        <table>
-          <thead><tr>{cols.map((c) => <th class:list={{ num: isNum(c) && c !== SCORE }}>{c}</th>)}</tr></thead>
-          <tbody>{rows.map((r) => <tr data-sec={r['Szektor'] ?? ''}>{cols.map((c) => <td class:list={{ num: isNum(c) && c !== SCORE, ring: c === SCORE }}>{c === SCORE ? <ScoreRing score={r[c]} size={40} /> : c === 'Státusz' && /^új/i.test(r[c] ?? '') ? <span class="badge new">{r[c]}</span> : (r[c] ?? '')}</td>)}</tr>)}</tbody>
-        </table>
+        <div class="dist" aria-label="Pontszámok eloszlása">
+          <span class="dl">Pontszámok eloszlása</span>
+          {scores.map((s) => (
+            <div class="drow"><ScoreRing score={`${s.n}/7`} size={34} /><i style={`width:${(s.c / maxC) * 100}%`}></i><b>{s.c} cég</b></div>
+          ))}
+        </div>
       </div>
+      <p class="muted small">A <strong>Pénzlab-pontszám</strong> azt mutatja, hogy a cég a saját, 7 szempontból álló rendszerünk szerint hány pontot ért el. A szempontokat nem tesszük közzé.</p>
     </section>
     <div class="prose" style="margin-bottom:40px"><Disclaimer kind="reszveny" /></div>
   </div>
 </Base>
-<script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-    document.querySelectorAll<HTMLElement>('tr[data-sec]').forEach((tr) => { tr.hidden = !!c.dataset.sec && tr.dataset.sec !== c.dataset.sec; });
-  }));
-</script>
 <style>
-  .badge.new { border-color: var(--green); color: var(--green); box-shadow: var(--glow-green); }
-  .note { color: var(--sand); font-size: .88rem; margin-top: 10px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-  td.ring { padding-top: 6px; padding-bottom: 6px; }
-  tbody tr { transition: background .2s; }
-  tbody tr:hover { background: rgba(159,196,138,.05); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding-top: 24px; }
+  .st { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .st b { display: block; font: 700 clamp(1.8rem, 5vw, 2.4rem) var(--display); line-height: 1.1; }
+  .st span { color: var(--muted); font-size: .9rem; }
+  .xh { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 8px; }
+  .xh h3 { margin: 6px 0 2px; }
+  .meta { color: var(--muted); font-size: .88rem; margin: 0; }
+  .xc > p { color: var(--text); }
+  .note { color: var(--sand) !important; font-size: .88rem; margin-top: 10px; }
+  .full { display: grid; gap: 24px; border-color: rgba(159,196,138,.35); }
+  @media (min-width: 820px) { .full { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+  .full h2 { margin-top: 0; }
+  .dist { display: grid; gap: 10px; }
+  .dl { color: var(--sand); font: 600 .8rem var(--display); text-transform: uppercase; letter-spacing: .08em; }
+  .drow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+  .drow i { display: block; height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--green), rgba(159,196,138,.4)); box-shadow: var(--glow-green); }
+  .drow b { font: 600 .9rem var(--display); white-space: nowrap; }
+  .small { font-size: .88rem; margin-top: 14px; }
 </style>
