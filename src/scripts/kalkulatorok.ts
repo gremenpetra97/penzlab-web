@@ -113,7 +113,7 @@ wire('megtakaritas', (v, el) => {
     `<polyline points="${pts('fv')}" fill="none" stroke="#9fc48a" stroke-width="3" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 5px #9fc48a)"/>`;
   stories.megtakaritas = {
     title: 'Mi lesz a havi félretételből?', label: `Havi ${ft(m)}, ${n} év, évi ${String(v.y || 0).replace('.', ',')}%`, value: ft(fv), color: '#9fc48a',
-    rows: [['Ha csak félreteszed', ft(paid)], ['A hozam hozzátett', '+' + ft(fv - paid)], ['Mai pénzben', ft(fv / defl)]],
+    rows: [['Ha csak félreteszed', ft(paid)], ['Hozammal, infl. korrigálva', ft(fv / defl)], ['Hozam nélkül, infl. korr.', ft(paid / defl)]],
     foot: 'Szemléltetés, a hozam nem garantált',
   };
 });

@@ -130,9 +130,10 @@ const tabs = [
           <dl class="rows">
             <div><dt>Ha csak félreteszed (0%)</dt><dd data-o="paid">–</dd></div>
             <div><dt>A hozam ennyit tett hozzá</dt><dd class="pos" data-o="gain">–</dd></div>
-            <div><dt>Hozammal, mai pénzben</dt><dd data-o="fvReal">–</dd></div>
-            <div><dt>Hozam nélkül, mai pénzben</dt><dd class="neg" data-o="paidReal">–</dd></div>
+            <div><dt>Hozammal, inflációval korrigálva</dt><dd class="pos" data-o="fvReal">–</dd></div>
+            <div><dt>Hozam nélkül, inflációval korrigálva</dt><dd class="neg" data-o="paidReal">–</dd></div>
           </dl>
+          <p class="fine" style="margin-top:10px">Az inflációval korrigált számok azt mutatják, mennyit érne a végösszeg mai pénzben. Ezeket egymással érdemes összevetni, nem a papíron lévő összegekkel.</p>
           <svg class="chart" viewBox="0 0 300 140" preserveAspectRatio="none" data-o="chart" aria-hidden="true"></svg>
           <p class="chart-leg"><span class="g">● hozammal</span><span class="s">● csak félretéve</span></p>
         </div>
