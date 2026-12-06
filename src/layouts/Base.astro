@@ -110,6 +110,9 @@ const canonical = new URL(path, Astro.site);
       counters.forEach((c) => co.observe(c));
     }
   </script>
+  {import.meta.env.PROD && (
+    <script is:inline async data-goatcounter="https://penzlab.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+  )}
 </body>
 </html>
 
