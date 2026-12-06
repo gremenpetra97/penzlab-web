@@ -1,5 +1,5 @@
 ---
-// Feri barátai: mindegyik egy pénzügyi tévhitet képvisel. Kattintásra (vagy egér fölé vitelre) megfordul.
+// Feri barátai: mindegyik egy pénzügyi tévhitet képvisel. Kattintásra/koppintásra megfordul.
 const friends = [
   { name: 'Kristóf', topic: 'Kripto', col: '#e07a5f', myth: '„A kripto csak felfelé megy, most kell beszállni, mielőtt lemaradsz.”', real: 'A bitcoin a története során többször is 70–80%-ot esett. Csak annyit tegyél bele, amennyinek az elvesztését nyugodtan kibírod.' },
   { name: 'Bori', topic: 'Minden a bankban', col: '#c9a28a', myth: '„A bankban biztonságban van a pénzem, ott nem történhet vele semmi.”', real: 'A betétbiztosítás a bank csődjétől véd, az inflációtól nem. Ha a kamat kisebb az inflációnál, a pénzed csendben veszít az értékéből.' },
@@ -17,12 +17,12 @@ const friends = [
           <span class="nm">{f.name}</span>
           <span class="tp">{f.topic}</span>
           <span class="q">{f.myth}</span>
-          <span class="hint">Mítosz · fordítsd meg ↻</span>
+          <span class="hint">Mítosz · kattints a valóságért ↻</span>
         </span>
         <span class="face back">
           <span class="tag">A valóság</span>
           <span class="r">{f.real}</span>
-          <span class="hint">{f.name} · {f.topic}</span>
+          <span class="hint">{f.name} · {f.topic} · vissza ↻</span>
         </span>
       </button>
     </li>
@@ -37,10 +37,10 @@ const friends = [
   .fc { list-style: none; margin: 0 -16px; padding: 4px 16px 16px; display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 260px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
   @media (min-width: 1000px) { .fc { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; margin: 0; padding: 4px 0 0; } }
   .fc li { scroll-snap-align: start; perspective: 1000px; }
-  .flip { all: unset; box-sizing: border-box; display: grid; width: 100%; min-height: 300px; cursor: pointer; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+  .flip { all: unset; box-sizing: border-box; display: grid; width: 100%; min-height: 300px; cursor: pointer; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.2,1); will-change: transform; }
   .flip:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 18px; }
   .flip[aria-pressed='true'] { transform: rotateY(180deg); }
-  @media (hover: hover) { .flip:hover { transform: rotateY(180deg); } }
+  .flip:hover .front { border-color: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 30%, transparent); }
   .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); background: var(--panel); }
   .front { border-top: 3px solid var(--c); }
   .back { transform: rotateY(180deg); background: linear-gradient(160deg, #26301f, #1f1a14); border-color: rgba(159,196,138,.5); box-shadow: 0 0 30px rgba(159,196,138,.15); }
