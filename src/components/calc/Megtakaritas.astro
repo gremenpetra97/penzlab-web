@@ -1,0 +1,37 @@
+<section class="calcbox screen reveal" data-calc="megtakaritas">
+  <div class="screen-bar"><i></i><i></i><i></i></div>
+  <h2>Mi lesz a havi félretételből?</h2>
+  <div class="cgrid">
+    <div class="inputs">
+      <label>Havonta félreteszel
+        <span class="fld"><input type="number" name="m" value="20000" min="0" step="1000" inputmode="numeric" /><em>Ft</em></span>
+        <input type="range" name="m_r" min="5000" max="300000" step="5000" value="20000" />
+      </label>
+      <label>Éves hozam
+        <span class="fld"><input type="number" name="y" value="6" min="0" max="30" step="0.1" inputmode="decimal" /><em>%</em></span>
+        <input type="range" name="y_r" min="0" max="15" step="0.1" value="6" />
+      </label>
+      <label>Hány évig?
+        <span class="fld"><input type="number" name="n" value="10" min="1" max="50" step="1" inputmode="numeric" /><em>év</em></span>
+        <input type="range" name="n_r" min="1" max="40" step="1" value="10" />
+      </label>
+      <label>Éves infláció (mai pénzre váltáshoz)
+        <span class="fld"><input type="number" name="i" value="4" min="0" max="50" step="0.1" inputmode="decimal" /><em>%</em></span>
+      </label>
+    </div>
+    <div class="out">
+      <div class="big"><span class="label">Ennyi lehet a végén</span><b class="neon-g" data-o="fv">–</b></div>
+      <dl class="rows">
+        <div><dt>Ha csak félreteszed (0%)</dt><dd data-o="paid">–</dd></div>
+        <div><dt>A hozam ennyit tett hozzá</dt><dd class="pos" data-o="gain">–</dd></div>
+        <div><dt>Hozammal, inflációval korrigálva</dt><dd class="pos" data-o="fvReal">–</dd></div>
+        <div><dt>Hozam nélkül, inflációval korrigálva</dt><dd class="neg" data-o="paidReal">–</dd></div>
+      </dl>
+      <p class="fine" style="margin-top:10px">Az inflációval korrigált számok azt mutatják, mennyit érne a végösszeg mai pénzben. Ezeket egymással érdemes összevetni, nem a papíron lévő összegekkel.</p>
+      <svg class="chart" viewBox="0 0 300 140" preserveAspectRatio="none" data-o="chart" aria-hidden="true"></svg>
+      <p class="chart-leg"><span class="g">● hozammal</span><span class="s">● csak félretéve</span></p>
+    </div>
+  </div>
+  <p class="fine">Szemléltetés havi kamatos kamattal, a hónap végi befizetéssel számolva. A hozam nem garantált, és adót, költséget nem számol. Nem befektetési ajánlás.</p>
+  <button class="btn story" type="button" data-story="megtakaritas">Mentés story-képként</button>
+</section>

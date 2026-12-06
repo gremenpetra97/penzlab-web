@@ -1,0 +1,31 @@
+<section class="calcbox screen reveal" data-calc="koltsegvetes">
+  <div class="screen-bar"><i></i><i></i><i></i></div>
+  <h2>Oszd fel a havi nettódat</h2>
+  <div class="cgrid">
+    <div class="inputs">
+      <label>Havi nettó jövedelem
+        <span class="fld"><input type="number" name="net" value="570500" min="0" step="5000" inputmode="numeric" /><em>Ft</em></span>
+        <input type="range" name="net_r" min="100000" max="1500000" step="5000" value="570500" />
+      </label>
+      <div class="pcts">
+        <label>Kötelező kiadások<span class="fld"><input type="number" name="k" value="50" min="0" max="100" step="1" inputmode="numeric" /><em>%</em></span></label>
+        <label>Nem kötelező<span class="fld"><input type="number" name="n" value="25" min="0" max="100" step="1" inputmode="numeric" /><em>%</em></span></label>
+        <label>Vésztartalék<span class="fld"><input type="number" name="v" value="15" min="0" max="100" step="1" inputmode="numeric" /><em>%</em></span></label>
+        <label>Befektetés<span class="fld"><input type="number" name="b" value="10" min="0" max="100" step="1" inputmode="numeric" /><em>%</em></span></label>
+      </div>
+      <p class="sum" data-o="sum">Összesen: 100%</p>
+      <p class="fine">Kiindulásnak az 50/25/15/10-es felosztást ajánljuk. Ha a kötelező kiadásaid többet visznek el, írd át a százalékokat a saját helyzetedre.</p>
+    </div>
+    <div class="out">
+      <div class="big"><span class="label">Havonta félre tudsz tenni</span><b class="neon-g" data-o="save">–</b></div>
+      <div class="split">
+        <svg viewBox="0 0 42 42" class="donut" aria-hidden="true" data-o="donut"></svg>
+        <ul class="legend" data-o="legend"></ul>
+      </div>
+      <dl class="rows" style="margin-top:14px">
+        <div><dt>Ennyi lesz a vésztartalékod 1 év alatt</dt><dd data-o="year">–</dd></div>
+      </dl>
+    </div>
+  </div>
+  <button class="btn story" type="button" data-story="koltsegvetes">Mentés story-képként</button>
+</section>

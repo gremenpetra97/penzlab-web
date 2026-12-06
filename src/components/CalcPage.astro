@@ -1,0 +1,80 @@
+---
+// Egy kalkulátor teljes oldala: a kalkulátor + magyarázat + GYIK + kapcsolódó kalkulátorok + strukturált adat.
+import Base from '../layouts/Base.astro';
+import Netto from './calc/Netto.astro';
+import Koltsegvetes from './calc/Koltsegvetes.astro';
+import Inflacio from './calc/Inflacio.astro';
+import Realber from './calc/Realber.astro';
+import Megtakaritas from './calc/Megtakaritas.astro';
+import { calculators, type Calc } from '../data/calculators';
+import '../styles/calc.css';
+interface Props { c: Calc }
+const { c } = Astro.props;
+const C = { Netto, Koltsegvetes, Inflacio, Realber, Megtakaritas }[c.calc];
+const url = new URL(`/kalkulatorok/${c.slug}/`, Astro.site).toString();
+const others = calculators.filter((o) => o.slug !== c.slug);
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url, description: c.description, applicationCategory: 'FinanceApplication', operatingSystem: 'Bármely böngésző', inLanguage: 'hu', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'HUF' }, publisher: { '@type': 'Organization', name: 'Pénzlab', url: 'https://penzlab.hu/' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Pénzlab', item: 'https://penzlab.hu/' },
+    { '@type': 'ListItem', position: 2, name: 'Kalkulátorok', item: 'https://penzlab.hu/kalkulatorok/' },
+    { '@type': 'ListItem', position: 3, name: c.name, item: url } ] },
+];
+---
+<Base fullTitle={`${c.seoTitle} | Pénzlab`} description={c.description} image={`/og/${c.slug}.png`} jsonLd={ld}>
+  <div class="wrap">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Pénzlab</a> › <a href="/kalkulatorok/">Kalkulátorok</a> › <span>{c.name}</span></nav>
+      <h1>{c.h1}</h1>
+      <p>{c.lead}</p>
+    </header>
+    <C />
+    <canvas id="storyCanvas" width="1080" height="1920" hidden></canvas>
+
+    <section class="explain grid grid-2">
+      <div class="prose">
+        <h2>Hogyan számol a kalkulátor?</h2>
+        {c.how.map((p) => <p>{p}</p>)}
+        {c.formula && <p class="formula"><span>Képlet</span>{c.formula}</p>}
+        {c.example && <p class="example"><strong>Példa:</strong> {c.example}</p>}
+      </div>
+      <div class="faq">
+        <h2>Gyakori kérdések</h2>
+        {c.faq.map((f, i) => (
+          <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>További kalkulátorok</h2>
+      <div class="grid grid-4">
+        {others.map((o) => (
+          <a class="card glow-card" href={`/kalkulatorok/${o.slug}/`}><span class="ci" aria-hidden="true">{o.icon}</span><h3>{o.name}</h3><p>{o.short}</p></a>
+        ))}
+      </div>
+    </section>
+    <p class="muted disc">Oktatási célú szemléltetés, nem pénzügyi, adó- vagy befektetési tanácsadás.</p>
+  </div>
+</Base>
+<script src="../scripts/kalkulatorok.ts"></script>
+<style>
+  .crumbs { font: 500 .85rem var(--display); color: var(--muted); margin-bottom: 14px; }
+  .crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--green); }
+  .page-head h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); max-width: 900px; }
+  .explain { padding: 24px 0 8px; gap: 40px; }
+  .formula { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: 600 .95rem var(--display); }
+  .formula span { display: block; color: var(--sand); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+  .example { color: var(--muted); }
+  .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .faq summary { cursor: pointer; font: 600 1.02rem var(--display); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::after { content: '+'; color: var(--green); font-size: 1.3rem; line-height: 1; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq p { color: var(--muted); margin: 8px 0 0; }
+  .more { padding: 40px 0 8px; }
+  .more .card { display: flex; flex-direction: column; gap: 6px; }
+  .ci { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 700 1.1rem var(--display); color: var(--green); border: 1px solid rgba(159,196,138,.4); margin-bottom: 6px; }
+  .disc { font-size: .85rem; margin: 24px 0 48px; }
+</style>

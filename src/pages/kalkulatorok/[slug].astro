@@ -1,0 +1,7 @@
+---
+import CalcPage from '../../components/CalcPage.astro';
+import { calculators, type Calc } from '../../data/calculators';
+export function getStaticPaths() { return calculators.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Calc };
+---
+<CalcPage c={c} />

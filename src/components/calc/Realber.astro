@@ -1,0 +1,29 @@
+<section class="calcbox screen reveal" data-calc="realber">
+  <div class="screen-bar"><i></i><i></i><i></i></div>
+  <h2>Tényleg emelés volt?</h2>
+  <div class="cgrid">
+    <div class="inputs">
+      <label>Mostani nettó béred
+        <span class="fld"><input type="number" name="w" value="570500" min="0" step="5000" inputmode="numeric" /><em>Ft</em></span>
+      </label>
+      <label>Fizetésemelés
+        <span class="fld"><input type="number" name="r" value="5" min="-50" max="100" step="0.5" inputmode="decimal" /><em>%</em></span>
+        <input type="range" name="r_r" min="0" max="30" step="0.5" value="5" />
+      </label>
+      <label>Éves infláció
+        <span class="fld"><input type="number" name="i" value="5" min="0" max="50" step="0.1" inputmode="decimal" /><em>%</em></span>
+        <input type="range" name="i_r" min="0" max="25" step="0.1" value="5" />
+      </label>
+    </div>
+    <div class="out">
+      <div class="big"><span class="label">A reálbéred változása</span><b data-o="pct">–</b></div>
+      <dl class="rows">
+        <div><dt>Új nettó a papíron</dt><dd data-o="nom">–</dd></div>
+        <div><dt>Az új béred mai pénzben</dt><dd data-o="realw">–</dd></div>
+        <div><dt>Valódi különbség havonta</dt><dd data-o="diff">–</dd></div>
+      </dl>
+      <p class="verdict" data-o="verdict"></p>
+    </div>
+  </div>
+  <button class="btn story" type="button" data-story="realber">Mentés story-képként</button>
+</section>

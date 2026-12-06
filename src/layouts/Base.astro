@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import Ticker from '../components/Ticker.astro';
-interface Props { title?: string; description?: string; image?: string }
-const { title, description = site.description, image = '/img/feri32_hatulrol_laptop.webp' } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} – ${site.slogan}`;
+interface Props { title?: string; fullTitle?: string; description?: string; image?: string; jsonLd?: object[]; noindex?: boolean }
+const { title, description = site.description, image = '/og/penzlab.png', jsonLd = [], noindex = false } = Astro.props;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} – pénzügyek 20-asoknak: kalkulátorok, infláció, befektetés`);
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: Astro.site?.toString(), logo: new URL('/favicon.png', Astro.site).toString(), sameAs: site.social.map((s) => s.url) };
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 ---
@@ -25,6 +26,10 @@ const canonical = new URL(path, Astro.site);
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="sitemap" href="/sitemap.xml" />
+  {[...(path === '/' ? [orgLd] : []), ...jsonLd].map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 </head>
 <body>
   <header class="top">

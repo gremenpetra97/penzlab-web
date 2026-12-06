@@ -56,6 +56,32 @@ wire('netto', (v, el, f) => {
   };
 });
 
+// 1/b. Költségvetés: saját százalékokkal
+wire('koltsegvetes', (v, el) => {
+  const net = Math.max(0, v.net || 0);
+  const pc4 = [v.k || 0, v.n || 0, v.v || 0, v.b || 0];
+  const total = pc4.reduce((a, b) => a + b, 0);
+  const parts = PARTS.map((p, i) => ({ ...p, p: pc4[i] / 100 }));
+  const sum = el('sum')!;
+  sum.textContent = total === 100 ? 'Összesen: 100%' : `Összesen: ${total}% – a négy szám összege 100% legyen`;
+  sum.className = total === 100 ? 'sum' : 'sum bad';
+  const r = 15.9155, C = 100, scale = total > 0 ? 100 / total : 0; let off = 0;
+  el('donut')!.innerHTML = parts.map((p) => {
+    const len = p.p * 100 * scale;
+    const s = `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${p.c}" stroke-width="6" stroke-dasharray="${Math.max(0, len - 0.8)} ${C}" stroke-dashoffset="${-off}" />`;
+    off += len; return s;
+  }).join('');
+  el('legend')!.innerHTML = parts.map((p) => `<li><span><i style="background:${p.c}"></i>${p.l} ${Math.round(p.p * 100)}%</span><b>${ft(net * p.p)}</b></li>`).join('');
+  const save = net * (parts[2].p + parts[3].p);
+  el('save')!.textContent = ft(save);
+  el('year')!.textContent = ft(net * parts[2].p * 12);
+  stories.koltsegvetes = {
+    title: 'Így osztom fel a fizetésem', label: `Havi nettó: ${ft(net)}`, value: ft(save) + ' / hó', color: '#9fc48a',
+    rows: parts.map((p) => [`${p.l} (${Math.round(p.p * 100)}%)`, ft(net * p.p)] as [string, string]),
+    foot: 'Félretéve: vésztartalék + befektetés',
+  };
+});
+
 // 2. Infláció
 wire('inflacio', (v, el) => {
   const a = Math.max(0, v.a || 0), i = (v.i || 0) / 100, n = Math.max(0, v.n || 0);

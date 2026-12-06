@@ -1,10 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import { glossary } from '../data/glossary';
+import Base from '../../layouts/Base.astro';
+import { glossary, termSlug } from '../../data/glossary';
 const groups = [...new Set(glossary.map((g) => g.group))];
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
 ---
-<Base title="Szójegyzék" description="Pénzügyi alapfogalmak érthetően: bruttó és nettó bér, infláció, alapkamat, ETF és a többi.">
+<Base fullTitle="Pénzügyi szójegyzék: fogalmak érthetően (infláció, reálbér, kamatos kamat, ETF) | Pénzlab" description="Pénzügyi alapfogalmak érthetően, példákkal: bruttó és nettó bér, SZJA, TB-járulék, infláció, reálbér, kamatos kamat, reálhozam, ETF, tőkeáttét és a többi.">
   <div class="wrap">
     <header class="page-head">
       <span class="eyebrow">Szójegyzék</span>
@@ -19,10 +19,10 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
         <dl class="grid grid-2">
           {glossary.filter((t) => t.group === g).map((t) => (
             <div class="card term" id={slug(t.term)} data-q={`${t.term} ${t.text}`.toLowerCase()}>
-              <dt><h3>{t.term}</h3></dt>
+              <dt><h3><a class="tl" href={`/szojegyzek/${termSlug(t.term)}/`}>{t.term}</a></h3></dt>
               <dd>
                 <p>{t.text}</p>
-                {t.episode && <a class="badge" href="/epizodok/">{t.episode}. részben</a>}
+                <a class="more" href={`/szojegyzek/${termSlug(t.term)}/`}>Bővebben →</a>
               </dd>
             </div>
           ))}
@@ -50,4 +50,6 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
   dl { margin: 0; } dd { margin: 0; }
   .term .badge { margin-top: 12px; text-decoration: none; }
   [hidden] { display: none !important; }
+  .tl { color: var(--text); text-decoration: none; } .tl:hover { color: var(--green); }
+  .more { display: inline-block; margin-top: 10px; font: 600 .9rem var(--display); text-decoration: none; }
 </style>

@@ -13,10 +13,10 @@ const latest = episodes[0];
 type B = { name: string; currency: string; startBalance: number; currentBalance: number; trades?: number; wins?: number; history?: { t: string; b: number }[] };
 const bots = bot.bots as B[];
 const calcs = [
-  { id: 'netto', t: 'Mennyi lesz a nettód?', p: 'Bruttóból nettó, 25 év alatti kedvezménnyel, és rögtön egy 50/25/15/10-es felosztás.', i: 'Ft' },
-  { id: 'inflacio', t: 'Mennyit olvad a pénzed?', p: 'Add meg az összeget, az inflációt és az éveket. Meglátod, mennyit ér valójában.', i: '%' },
-  { id: 'realber', t: 'Tényleg emelés volt?', p: 'Fizetésemelés kontra infláció: nőtt vagy csökkent a reálbéred?', i: '±' },
-  { id: 'megtakaritas', t: 'Mi lesz a havi félretételből?', p: 'Havi X forint, évi Y% hozam, Z év. Kamatos kamat kontra párnacihában tartva.', i: '↗' },
+  { id: 'netto-ber-kalkulator', t: 'Mennyi lesz a nettód?', p: 'Bruttóból nettó, 25 év alatti kedvezménnyel, és rögtön egy 50/25/15/10-es felosztás.', i: 'Ft' },
+  { id: 'inflacio-kalkulator', t: 'Mennyit olvad a pénzed?', p: 'Add meg az összeget, az inflációt és az éveket. Meglátod, mennyit ér valójában.', i: '%' },
+  { id: 'realber-kalkulator', t: 'Tényleg emelés volt?', p: 'Fizetésemelés kontra infláció: nőtt vagy csökkent a reálbéred?', i: '±' },
+  { id: 'hozam-kalkulator', t: 'Mi lesz a havi félretételből?', p: 'Havi X forint, évi Y% hozam, Z év. Kamatos kamat kontra párnacihában tartva.', i: '↗' },
 ];
 ---
 <Base>
@@ -29,7 +29,7 @@ const calcs = [
           <div class="melt-top"><span>Az egymillió forintod</span><span class="yr">0. év</span></div>
           <div class="melt-val neon-b tabular" id="meltVal">1 000 000 Ft</div>
           <div class="melt-bar"><i id="meltBar"></i></div>
-          <p class="melt-note">Ennyit ér ma, ha évi 5%-os infláció mellett 5 évig csak a számládon ül. <a href="/kalkulatorok/#inflacio">Számold ki a sajátodat →</a></p>
+          <p class="melt-note">Ennyit ér ma, ha évi 5%-os infláció mellett 5 évig csak a számládon ül. <a href="/kalkulatorok/inflacio-kalkulator/">Számold ki a sajátodat →</a></p>
         </div>
         <div class="ctas reveal" style="--d:.2s">
           <a class="btn" href="/kalkulatorok/">Kalkulátorok</a>
@@ -48,11 +48,11 @@ const calcs = [
     <div class="wrap">
       <div class="sec-head reveal">
         <div><span class="eyebrow">Kalkulátorok</span><h2>Számold ki, <span class="neon-g">mielőtt eldöntöd</span></h2></div>
-        <a href="/kalkulatorok/">Mind a négy →</a>
+        <a href="/kalkulatorok/">Mind az öt →</a>
       </div>
       <div class="grid grid-4">
         {calcs.map((c, i) => (
-          <a class="card glow-card calc reveal" style={`--d:${i * 0.07}s`} href={`/kalkulatorok/#${c.id}`}>
+          <a class="card glow-card calc reveal" style={`--d:${i * 0.07}s`} href={`/kalkulatorok/${c.id}/`}>
             <span class="ci" aria-hidden="true">{c.i}</span>
             <h3>{c.t}</h3><p>{c.p}</p>
           </a>

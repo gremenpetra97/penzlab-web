@@ -1,0 +1,26 @@
+<section class="calcbox screen reveal" data-calc="netto">
+  <div class="screen-bar"><i></i><i></i><i></i></div>
+  <h2>Mennyi lesz a nettód?</h2>
+  <div class="cgrid">
+    <div class="inputs">
+      <label>Bruttó havi bér
+        <span class="fld"><input type="number" name="g" value="700000" min="0" step="10000" inputmode="numeric" /><em>Ft</em></span>
+        <input type="range" name="g_r" min="200000" max="2000000" step="10000" value="700000" />
+      </label>
+      <label class="check"><input type="checkbox" name="u25" checked /> 25 év alatti vagyok</label>
+      <p class="fine">Egyszerűsített számítás: 18,5% TB-járulék és 15% SZJA. 25 év alatt a bér havi 715 765 Ft-ig (2026) SZJA-mentes. Más kedvezményeket (családi, anyák stb.) nem számol.</p>
+    </div>
+    <div class="out">
+      <div class="big"><span class="label">Nettó havi bér</span><b class="neon-g" data-o="net">–</b></div>
+      <dl class="rows">
+        <div><dt>TB-járulék (18,5%)</dt><dd data-o="tb">–</dd></div>
+        <div><dt>SZJA</dt><dd data-o="szja">–</dd></div>
+      </dl>
+      <div class="split">
+        <svg viewBox="0 0 42 42" class="donut" aria-hidden="true" data-o="donut"></svg>
+        <ul class="legend" data-o="legend"></ul>
+      </div>
+    </div>
+  </div>
+  <button class="btn story" type="button" data-story="netto">Mentés story-képként</button>
+</section>

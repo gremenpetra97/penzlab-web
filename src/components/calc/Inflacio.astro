@@ -1,0 +1,29 @@
+<section class="calcbox screen reveal" data-calc="inflacio">
+  <div class="screen-bar"><i></i><i></i><i></i></div>
+  <h2>Mennyit olvad a pénzed?</h2>
+  <div class="cgrid">
+    <div class="inputs">
+      <label>Összeg
+        <span class="fld"><input type="number" name="a" value="1000000" min="0" step="10000" inputmode="numeric" /><em>Ft</em></span>
+      </label>
+      <label>Éves infláció
+        <span class="fld"><input type="number" name="i" value="5" min="0" max="50" step="0.1" inputmode="decimal" /><em>%</em></span>
+        <input type="range" name="i_r" min="0" max="25" step="0.1" value="5" />
+      </label>
+      <label>Hány év?
+        <span class="fld"><input type="number" name="n" value="5" min="1" max="50" step="1" inputmode="numeric" /><em>év</em></span>
+        <input type="range" name="n_r" min="1" max="30" step="1" value="5" />
+      </label>
+      <p class="fine">Tipp: nézd meg a KSH legfrissebb inflációs adatát, vagy próbáld ki több értékkel.</p>
+    </div>
+    <div class="out">
+      <div class="big"><span class="label">Ennyit ér majd mai pénzben</span><b class="neon-b" data-o="real">–</b></div>
+      <div class="meter"><i data-o="bar"></i></div>
+      <dl class="rows">
+        <div><dt>Elolvadt vásárlóerő</dt><dd class="neg" data-o="loss">–</dd></div>
+        <div><dt>Ugyanaz a kosár ennyibe kerül majd</dt><dd data-o="basket">–</dd></div>
+      </dl>
+    </div>
+  </div>
+  <button class="btn story" type="button" data-story="inflacio">Mentés story-képként</button>
+</section>

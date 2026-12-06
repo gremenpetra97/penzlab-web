@@ -1,0 +1,40 @@
+/* Kalkulátor-dobozok közös stílusa (minden kalkulátor-oldal használja). */
+.calcbox { margin: 0 0 32px; scroll-margin-top: 150px; }
+@media (max-width: 480px) { .calcbox { padding: 18px 16px; } }
+.calcbox h2 { margin-bottom: 18px; }
+.calcbox .pcts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calcbox .sum { font: 600 .9rem var(--display); margin: 0; }
+.calcbox .sum.bad { color: var(--brick); }
+.calcbox .cgrid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+.calcbox .cgrid > * { min-width: 0; }
+@media (min-width: 860px) { .calcbox .cgrid { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 40px; } }
+.calcbox .inputs { display: flex; flex-direction: column; gap: 18px; }
+.calcbox label { display: flex; flex-direction: column; gap: 8px; font: 500 .92rem var(--display); color: var(--muted); }
+.calcbox label.check { flex-direction: row; align-items: center; gap: 10px; color: var(--text); cursor: pointer; }
+.calcbox label.check input { width: 20px; height: 20px; accent-color: #9fc48a; }
+.calcbox .fld { display: flex; align-items: center; background: #15120e; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+.calcbox .fld:focus-within { border-color: var(--green); box-shadow: var(--glow-green); }
+.calcbox .fld input { flex: 1; min-width: 0; width: 100%; background: none; border: 0; color: var(--text); font: 600 1.2rem var(--display); padding: 12px 0; outline: none; }
+.calcbox .fld em { font-style: normal; color: var(--muted); }
+.calcbox input[type=range] { width: 100%; accent-color: #9fc48a; height: 28px; }
+.calcbox .fine { color: var(--muted); font-size: .82rem; margin: 0; }
+.calcbox .big .label { display: block; color: var(--muted); font: 500 .9rem var(--display); }
+.calcbox .big b { display: block; font: 700 clamp(2rem, 6vw, 3rem) var(--display); letter-spacing: -.02em; margin: 2px 0 12px; font-variant-numeric: tabular-nums; }
+.calcbox .rows { margin: 0; display: grid; gap: 0; }
+.calcbox .rows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.calcbox .rows dt { color: var(--muted); }
+.calcbox .rows dd { margin: 0 0 0 auto; font: 600 1rem var(--display); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.calcbox .split { display: flex; gap: 20px; align-items: center; margin-top: 18px; }
+.calcbox .donut { width: 120px; height: 120px; flex: none; transform: rotate(-90deg); }
+.calcbox .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .9rem; flex: 1; width: 100%; }
+.calcbox .legend li { display: flex; justify-content: space-between; gap: 8px; }
+.calcbox .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+.calcbox .legend b { font-family: var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calcbox .meter { height: 12px; border-radius: 99px; background: #15120e; border: 1px solid var(--line); overflow: hidden; margin-bottom: 10px; }
+.calcbox .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--brick)); box-shadow: 0 0 12px rgba(224,122,95,.5); transition: width .4s; }
+.calcbox .verdict { margin: 14px 0 0; font: 600 1rem var(--display); }
+.calcbox .chart { width: 100%; height: 150px; margin-top: 16px; overflow: visible; }
+.calcbox .chart-leg { display: flex; gap: 16px; font-size: .82rem; margin: 6px 0 0; }
+.calcbox .chart-leg .g { color: var(--green); } .calcbox .chart-leg .s { color: var(--sand); }
+.calcbox .story { margin-top: 22px; cursor: pointer; background: transparent; font-size: 1rem; }
+@media (max-width: 480px) { .calcbox .split { flex-direction: column; align-items: stretch; } .calcbox .donut { align-self: center; } }

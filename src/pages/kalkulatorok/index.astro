@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { calculators } from '../../data/calculators';
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Pénzlab kalkulátorok', itemListElement: calculators.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `https://penzlab.hu/kalkulatorok/${c.slug}/` })) }];
+---
+<Base fullTitle="Pénzügyi kalkulátorok: nettó bér, költségvetés, infláció, reálbér, hozam | Pénzlab" description="Ingyenes pénzügyi kalkulátorok 20-asoknak: nettó bér kalkulátor 2026, költségvetés kalkulátor, infláció kalkulátor, reálbér kalkulátor és kamatos kamat / hozam kalkulátor." jsonLd={ld} image="/og/kalkulatorok.png">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Kalkulátorok</span>
+      <h1>Számold ki, <span class="neon-g">mielőtt eldöntöd</span></h1>
+      <p>Öt ingyenes pénzügyi kalkulátor, regisztráció nélkül. Minden eredményt elmenthetsz story-képként, és megoszthatod.</p>
+    </header>
+    <div class="list">
+      {calculators.map((c, i) => (
+        <a class="card glow-card item reveal" style={`--d:${i * 0.06}s`} href={`/kalkulatorok/${c.slug}/`}>
+          <span class="ci" aria-hidden="true">{c.icon}</span>
+          <div><h2>{c.name}</h2><p>{c.lead}</p></div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+<script is:inline>
+  // Régi hivatkozások (/kalkulatorok/#netto stb.) átirányítása az új oldalakra.
+  (function () { var m = { netto: 'netto-ber-kalkulator', inflacio: 'inflacio-kalkulator', realber: 'realber-kalkulator', megtakaritas: 'hozam-kalkulator', koltsegvetes: 'koltsegvetes-kalkulator' }; var h = location.hash.slice(1); if (m[h]) location.replace('/kalkulatorok/' + m[h] + '/'); })();
+</script>
+<style>
+  .list { display: grid; gap: 14px; margin-bottom: 56px; }
+  .item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+  .item h2 { font-size: 1.25rem; margin: 0 0 4px; }
+  .item p { margin: 0; }
+  .ci { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font: 700 1.25rem var(--display); color: var(--green); border: 1px solid rgba(159,196,138,.4); box-shadow: var(--glow-green); }
+  .go { color: var(--green); font-size: 1.4rem; }
+  @media (max-width: 560px) { .item { grid-template-columns: auto minmax(0, 1fr); } .go { display: none; } }
+</style>
