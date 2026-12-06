@@ -10,12 +10,14 @@ export const site = {
     { name: 'TikTok', url: 'https://www.tiktok.com/@penzlab' },
     { name: 'Facebook', url: 'https://www.facebook.com/penzlab' },
   ],
+  // Később: { href: '/elofizetes/', label: 'Előfizetés' }
   nav: [
-    { href: '/epizodok/', label: 'Videók' },
-    { href: '/kalkulatorok/', label: 'Kalkulátorok' },
     { href: '/bot-labor/', label: 'Bot-labor' },
     { href: '/reszvenyszuro/', label: 'Részvényszűrő' },
-    { href: '/szojegyzek/', label: 'Szójegyzék' },
+    { href: '/epizodok/', label: 'Videók' },
+    { href: '/kalkulatorok/', label: 'Kalkulátorok' },
+    { href: '/hova-tegyem-a-penzem/', label: 'Hova tegyem a pénzem?' },
     { href: '/rolunk/', label: 'Rólunk' },
+    { href: '/szojegyzek/', label: 'Szójegyzék' },
   ],
 };

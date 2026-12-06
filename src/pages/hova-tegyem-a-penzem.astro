@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import FriendCards from '../components/FriendCards.astro';
+---
+<Base title="Hova tegyem a pénzem?" description="Kripto, bankbetét, ingatlan, day trading vagy állampapír? Feri barátai mind mást mondanak. Mítoszok és a valóság röviden.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Hova tegyem a pénzem?</span>
+      <h1>Mindenki mást mond. <span class="neon-g">Ki mond igazat?</span></h1>
+      <p>Feri 22 éves, most kapta az első fizetését. A barátai mind tudják, mit kéne vele csinálnia: Kristóf kriptózna, Bori mindent bankban tartana, Dani ingatlanra esküszik, Tomi tradelne, Nagyi állampapírt venne. Kattints a kártyákra, és megmutatják a valóságot.</p>
+    </header>
+    <section style="padding-bottom:56px"><FriendCards /></section>
+    <section class="cta screen reveal">
+      <h2>Számold ki a saját helyzetedre</h2>
+      <p class="muted">Mennyit olvad a pénzed a számlán, és mi lenne belőle, ha havonta félretennél egy részét hozammal?</p>
+      <div class="btns"><a class="btn" href="/kalkulatorok/#megtakaritas">Megtakarítás-kalkulátor</a><a class="btn alt" href="/kalkulatorok/#inflacio">Infláció-kalkulátor</a></div>
+    </section>
+  </div>
+</Base>
+<style>
+  .cta { margin-bottom: 56px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+</style>

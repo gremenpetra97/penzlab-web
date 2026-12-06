@@ -112,11 +112,11 @@ const canonical = new URL(path, Astro.site);
   .top { position: sticky; top: 0; z-index: 20; background: rgba(30, 26, 20, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
-  .dnav { display: flex; gap: 20px; }
+  .dnav { display: flex; gap: 18px; white-space: nowrap; }
   .dnav a { color: var(--muted); text-decoration: none; font-family: var(--display); font-weight: 500; }
   .dnav a:hover, .dnav a.active { color: var(--green); }
   .mnav { display: none; }
-  @media (max-width: 900px) {
+  @media (max-width: 1120px) {
     .top-in { height: 56px; }
     .brand img { width: 36px; height: auto; }
     .dnav { display: none; }
