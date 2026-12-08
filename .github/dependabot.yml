@@ -10,6 +10,9 @@ updates:
       time: "07:00"
       timezone: Europe/Budapest
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-csomagok:
         patterns: ["*"]
@@ -20,6 +23,9 @@ updates:
       day: monday
       time: "07:00"
       timezone: Europe/Budapest
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actionok:
         patterns: ["*"]
@@ -30,6 +36,9 @@ updates:
       day: monday
       time: "07:00"
       timezone: Europe/Budapest
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       python-csomagok:
         patterns: ["*"]
