@@ -1,0 +1,158 @@
+{
+  "het_vasarnap": "2026-12-13",
+  "idoszak": "dec. 7. – dec. 13.",
+  "robotok": [
+    {
+      "nev": "Kereskedő robot 1",
+      "indulo": 10000.0,
+      "het_eleji": 10522.46,
+      "het_vegi": 10581.27,
+      "heti_usd": 58.81,
+      "heti_pct": 0.56,
+      "indulas_ota_pct": 5.81,
+      "kotesek": [
+        {
+          "zaras": "2026-12-11 00:00:00",
+          "nyitas": "2026-12-04 00:00:00",
+          "instrumentum": "Bitcoin",
+          "irany": "Short",
+          "belepo": 52760.7,
+          "kilepo": 46866.6,
+          "eredmeny": 111.78,
+          "egyenleg": 10634.23
+        },
+        {
+          "zaras": "2026-12-12 00:00:00",
+          "nyitas": "2026-12-05 00:00:00",
+          "instrumentum": "Bitcoin",
+          "irany": "Short",
+          "belepo": 45432.7,
+          "kilepo": 46932.7,
+          "eredmeny": -28.23,
+          "egyenleg": 10606.0
+        },
+        {
+          "zaras": "2026-12-12 00:00:00",
+          "nyitas": "2026-12-05 00:00:00",
+          "instrumentum": "Ethereum",
+          "irany": "Short",
+          "belepo": 1411.45,
+          "kilepo": 1448.8,
+          "eredmeny": -24.73,
+          "egyenleg": 10581.27
+        }
+      ],
+      "nyero": 1,
+      "gorbe": [
+        10522.46,
+        10634.23,
+        10606.0,
+        10581.27
+      ]
+    },
+    {
+      "nev": "Kereskedő robot 2",
+      "indulo": 10000.0,
+      "het_eleji": 12164.85,
+      "het_vegi": 11953.58,
+      "heti_usd": -211.27,
+      "heti_pct": -1.74,
+      "indulas_ota_pct": 19.54,
+      "kotesek": [
+        {
+          "zaras": "2026-12-08 13:15:00",
+          "nyitas": "2026-12-08 11:15:00",
+          "instrumentum": "Arany",
+          "irany": "Long",
+          "belepo": 3785.45,
+          "kilepo": 3764.54,
+          "eredmeny": -105.19,
+          "egyenleg": 12058.77
+        },
+        {
+          "zaras": "2026-12-08 13:30:00",
+          "nyitas": "2026-12-08 08:15:00",
+          "instrumentum": "Arany",
+          "irany": "Long",
+          "belepo": 3781.56,
+          "kilepo": 3758.3,
+          "eredmeny": -105.19,
+          "egyenleg": 11953.58
+        }
+      ],
+      "nyero": 0,
+      "gorbe": [
+        12164.85,
+        12058.77,
+        11953.58
+      ]
+    }
+  ],
+  "reszveny": {
+    "top5": [
+      {
+        "ticker": "NRDS",
+        "ceg": "NerdWallet, Inc.",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "7",
+        "szektor": "Communication Services"
+      },
+      {
+        "ticker": "SBC",
+        "ceg": "SBC Medical Group Holdings Inco",
+        "pont": "7/7",
+        "statusz": "Friss",
+        "hetek": "4",
+        "szektor": "Industrials"
+      },
+      {
+        "ticker": "BZ",
+        "ceg": "KANZHUN LIMITED - American Depo",
+        "pont": "7/7",
+        "statusz": "Stabil",
+        "hetek": "7",
+        "szektor": "Communication Services"
+      },
+      {
+        "ticker": "HNST",
+        "ceg": "The Honest Company, Inc.",
+        "pont": "6/7",
+        "statusz": "Stabil",
+        "hetek": "7",
+        "szektor": "Consumer Defensive"
+      },
+      {
+        "ticker": "EXE",
+        "ceg": "Expand Energy Corporation",
+        "pont": "6/7",
+        "statusz": "Stabil",
+        "hetek": "7",
+        "szektor": "Energy"
+      }
+    ],
+    "fo": {
+      "ticker": "COCO",
+      "ceg": "The Vita Coco Company, Inc.",
+      "pont": "5/7",
+      "statusz": "Új",
+      "hetek": "1",
+      "szektor": "Consumer Defensive",
+      "mi": "A Vita Coco kókuszvizet és kapcsolódó italokat (olaj, juice, növényi tejalternatíva, fehérjeital) gyárt és forgalmaz, emellett private label termékeket is szállít. Fő erőssége a magas ROE (32%), a gyakorlatilag adósságmentes mérleg (D/E 0,03) és a pozitív cash flow (működési CF 148 M USD, szabad CF 89 M USD). Fő kockázata a szűk termékkategóriára és az importált alapanyagra épülő üzlet, vagyis az ellátási lánc, a vámok és az inputköltségek. A vevőkoncentrációt ellenőrizni kell. Az utolsó negyedéves 33,7%-os bevételnövekedés fenntarthatóságát szintén ellenőrizni kell, mert az éves adat hiányzik."
+    },
+    "uj": [
+      "CRDO",
+      "COCO",
+      "PWP"
+    ],
+    "visszatert": [],
+    "kiesett": [],
+    "kiemeles": {
+      "ticker": "COCO",
+      "ceg": "The Vita Coco Company, Inc.",
+      "cimke": "Új belépő",
+      "szoveg": "A Vita Coco kókuszvizet és kapcsolódó italokat (olaj, juice, növényi tejalternatíva, fehérjeital) gyárt és forgalmaz, emellett private label termékeket is szállít. Fő erőssége a magas ROE (32%), a gyakorlatilag adósságmentes mérleg (D/E 0,03) és a pozitív cash flow (működési CF 148 M USD, szabad CF 89 M USD). Fő kockázata a szűk termékkategóriára és az importált alapanyagra épülő üzlet, vagyis az ellátási lánc, a vámok és az inputköltségek. A vevőkoncentrációt ellenőrizni kell. Az utolsó negyedéves 33,7%-os bevételnövekedés fenntarthatóságát szintén ellenőrizni kell, mert az éves adat hiányzik.",
+      "pont": "5/7"
+    }
+  }
+}
